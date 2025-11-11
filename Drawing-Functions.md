@@ -547,6 +547,95 @@ fillscreen(0x16)  -- Semi-transparent red overlay
 setdrawmode("normal")  -- Reset to normal
 ```
 
+### `screenshot([filename])`
+Takes a screenshot of the current frame, including all overlays and Lua-drawn content. Screenshots are saved as PNG files to the `game:\snaps` directory.
+
+**Parameters:**
+- `filename` (string, optional): Custom filename for the screenshot
+  - If provided, saves to that name (adds `.png` extension if missing)
+  - If `nil` or not provided, uses auto-generated name (e.g., "Game - 1.png")
+  - Auto-generated names include the ROM name and an incrementing number
+
+**Returns:**
+- `string` - The filename of the saved screenshot (without full path)
+  - Returns the actual filename used (may differ if auto-generated)
+  - Returns `nil` on error (e.g., directory creation failed)
+
+**Notes:**
+- Screenshots are saved to `game:\snaps` directory
+- The directory is automatically created if it doesn't exist
+- Screenshots include the NES frame, all overlays, and all Lua-drawn content
+- Useful for automated screenshots, recording, and script-controlled captures
+- Screenshot format is PNG (Portable Network Graphics)
+- Auto-generated filenames use the format: "ROM Name - N.png" where N is an incrementing number
+- Custom filenames are used as-is (with `.png` extension added if missing)
+- Screenshots are saved synchronously - the function returns after the file is written
+- Useful for creating automated screenshot sequences, recording gameplay highlights, or capturing specific moments
+
+**Example: Basic Usage:**
+```lua
+function script()
+    -- Take screenshot with auto-generated name
+    local filename = screenshot()
+    if filename then
+        drawtext(4, 4, string.format("Screenshot: %s", filename), 0x29)
+    end
+end
+```
+
+**Example: Custom Filename:**
+```lua
+function script()
+    -- Take screenshot with custom name
+    local filename = screenshot("my_screenshot")
+    if filename then
+        drawtext(4, 4, string.format("Saved: %s", filename), 0x29)
+    end
+end
+```
+
+**Example: Automated Screenshot Sequence:**
+```lua
+local screenshotCount = 0
+local lastScreenshotFrame = 0
+
+function script()
+    local frame = getframecount()
+    
+    -- Take screenshot every 300 frames (~5 seconds at 60fps)
+    if frame - lastScreenshotFrame >= 300 then
+        screenshotCount = screenshotCount + 1
+        local filename = screenshot(string.format("sequence_%03d", screenshotCount))
+        if filename then
+            print(string.format("Screenshot %d: %s", screenshotCount, filename))
+        end
+        lastScreenshotFrame = frame
+    end
+    
+    -- Display screenshot counter
+    drawtext(4, 4, string.format("Screenshots: %d", screenshotCount), 0x39)
+end
+```
+
+**Example: Screenshot on Event:**
+```lua
+local lastHealth = 100
+
+function script()
+    local health = readbyte(0x006A)  -- Example health address
+    
+    -- Take screenshot when health drops below threshold
+    if health < 50 and lastHealth >= 50 then
+        local filename = screenshot(string.format("low_health_%d", getframecount()))
+        if filename then
+            print(string.format("Low health screenshot: %s", filename))
+        end
+    end
+    
+    lastHealth = health
+end
+```
+
 ## Image Functions
 
 ### `drawimage(x, y, imageData, width, height)`
