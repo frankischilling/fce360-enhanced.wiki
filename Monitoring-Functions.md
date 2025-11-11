@@ -115,6 +115,66 @@ function gui()
 end
 ```
 
+### `getelapsedframes()`
+Gets elapsed frames since game start. Returns the total number of frames that have elapsed since the ROM was loaded. This function is functionally identical to `getframecount()` but provides a name that pairs with `getelapsedtime()` for consistency.
+
+**Parameters:** None
+
+**Returns:**
+- `integer` - Total number of frames that have elapsed since game start
+- Starts at 0 when a ROM is loaded
+- Increments every frame during emulation
+- Resets to 0 when the game is closed or a new ROM is loaded
+
+**Notes:**
+- This function returns the same value as `getframecount()` - it's an alternative name for consistency with `getelapsedtime()`
+- The frame counter increments every frame during normal emulation
+- The counter continues to increment during fast-forward and rewind
+- The counter resets to 0 when you close the game or load a new ROM
+- Useful for frame-accurate timing in TAS (Tool-Assisted Speedrun) scripts
+- Can be used to calculate elapsed time: `seconds = elapsedFrames / 60.0`
+- The counter is independent of pause state (continues counting even when paused, if frames are being processed)
+- Use this function when you want to pair it with `getelapsedtime()` for consistent naming
+
+**Example: Display Elapsed Frames:**
+```lua
+function gui()
+    local frames = getelapsedframes()
+    drawtext(4, 4, string.format("Elapsed Frames: %d", frames), 0x20)
+end
+```
+
+**Example: Pair with getelapsedtime():**
+```lua
+function gui()
+    local frames = getelapsedframes()
+    local time = getelapsedtime()
+    
+    drawtext(4, 4, string.format("Frames: %d", frames), 0x20)
+    drawtext(4, 14, string.format("Time: %.2f sec", time), 0x29)
+end
+```
+
+**Example: Calculate Elapsed Time from Frames:**
+```lua
+function gui()
+    local frames = getelapsedframes()
+    local seconds = math.floor(frames / 60)
+    local minutes = math.floor(seconds / 60)
+    local hours = math.floor(minutes / 60)
+    
+    drawtext(4, 4, string.format("Elapsed Frames: %d", frames), 0x20)
+    
+    if hours > 0 then
+        drawtext(4, 14, string.format("Time: %d:%02d:%02d", hours, minutes % 60, seconds % 60), 0x29)
+    elseif minutes > 0 then
+        drawtext(4, 14, string.format("Time: %d:%02d", minutes, seconds % 60), 0x29)
+    else
+        drawtext(4, 14, string.format("Time: %d sec", seconds), 0x29)
+    end
+end
+```
+
 ### `getframecycles()`
 Gets the number of CPU cycles executed in the current frame. Returns the cycle count for the most recently completed frame. Useful for cycle-accurate timing, performance analysis, and understanding CPU load per frame.
 
@@ -934,6 +994,206 @@ function gui()
             end
         end
     end
+end
+```
+
+### `getaudiofft([size])`
+Performs Fast Fourier Transform (FFT) on audio samples and returns frequency domain data. This function converts time-domain audio samples into frequency-domain representation, allowing for spectrum analysis, frequency visualization, and audio frequency analysis. Uses a radix-2 FFT algorithm with Hanning window function to reduce spectral leakage.
+
+**Parameters:**
+- `size` (integer, optional, default: 256): FFT size (must be power of 2)
+  - Valid range: 32 to 512 (automatically rounded to nearest power of 2)
+  - Larger sizes provide better frequency resolution but require more computation
+  - Common sizes: 128, 256, 512
+  - If non-power-of-2 is provided, it's automatically rounded down to nearest power of 2
+
+**Returns:**
+- `table` - Frequency domain data table with the following structure:
+  - `magnitude` (table, 1-indexed array) - Magnitude of each frequency bin
+    - `magnitude[i]` - Magnitude of frequency bin i (0 to size/2)
+    - Values represent the amplitude of each frequency component
+    - Higher values indicate stronger presence of that frequency
+  - `phase` (table, 1-indexed array) - Phase of each frequency bin
+    - `phase[i]` - Phase of frequency bin i in radians (-π to π)
+    - Represents the phase angle of each frequency component
+  - `size` (integer) - FFT size actually used (power of 2)
+  - `sampleRate` (integer) - Audio sample rate in Hz
+  - `frequencyResolution` (number) - Frequency resolution in Hz per bin
+    - Calculated as `sampleRate / size`
+    - Determines how many Hz each frequency bin represents
+    - Example: 44100 Hz sample rate with 256-point FFT = ~172 Hz per bin
+
+**Notes:**
+- Performs real-time FFT on the most recent audio samples from the buffer
+- Uses Hanning window function to reduce spectral leakage and improve frequency accuracy
+- Returns only the first half of frequency bins (size/2 + 1) since FFT is symmetric for real input
+- Frequency bin 1 (index 1) represents DC component (0 Hz)
+- Frequency bin i (index i) represents frequency: `(i - 1) * frequencyResolution` Hz
+- Maximum frequency represented: `sampleRate / 2` (Nyquist frequency)
+- When audio is disabled (`getaudioenabled()` is `false`), returns table with `size = 0`
+- FFT computation uses double-precision floating point for accuracy
+- Sample values are normalized to -1.0 to 1.0 range before FFT
+- Useful for:
+  - Frequency spectrum visualization (spectrum analyzers)
+  - Identifying dominant frequencies in audio
+  - Audio frequency analysis and debugging
+  - Real-time audio visualization effects
+  - Creating frequency-domain visualizations
+
+**Example: Basic Usage:**
+```lua
+-- Perform FFT with default size (256)
+local fft = getaudiofft()
+print(string.format("FFT Size: %d", fft.size))
+print(string.format("Sample Rate: %d Hz", fft.sampleRate))
+print(string.format("Frequency Resolution: %.2f Hz/bin", fft.frequencyResolution))
+```
+
+**Example: Frequency Spectrum Visualization:**
+```lua
+function gui()
+    if not getaudioenabled() then
+        return
+    end
+    
+    local fft = getaudiofft(256)
+    if not fft.magnitude then
+        return
+    end
+    
+    -- Draw frequency spectrum bars
+    local y = 100
+    local height = 60
+    local width = 200
+    local maxBins = math.min(64, #fft.magnitude)
+    
+    -- Find maximum magnitude for scaling
+    local maxMag = 0
+    for i = 1, maxBins do
+        if fft.magnitude[i] > maxMag then
+            maxMag = fft.magnitude[i]
+        end
+    end
+    
+    -- Draw spectrum bars
+    if maxMag > 0 then
+        local barWidth = width / maxBins
+        for i = 1, maxBins do
+            local mag = fft.magnitude[i]
+            local barHeight = (mag / maxMag) * height
+            local x = 4 + (i - 1) * barWidth
+            
+            -- Draw bar
+            for j = 0, barHeight do
+                for k = 0, barWidth - 1 do
+                    drawpixel(x + k, y + height - j, 0x27)
+                end
+            end
+        end
+    end
+end
+```
+
+**Example: Find Peak Frequency:**
+```lua
+function script()
+    if not getaudioenabled() then
+        return
+    end
+    
+    local fft = getaudiofft(256)
+    if not fft.magnitude or not fft.frequencyResolution then
+        return
+    end
+    
+    -- Find frequency with highest magnitude
+    local maxMagnitude = 0
+    local peakBin = 1
+    for i = 1, #fft.magnitude do
+        if fft.magnitude[i] > maxMagnitude then
+            maxMagnitude = fft.magnitude[i]
+            peakBin = i
+        end
+    end
+    
+    -- Calculate peak frequency
+    local peakFreq = (peakBin - 1) * fft.frequencyResolution
+    print(string.format("Peak frequency: %.1f Hz (magnitude: %.4f)", peakFreq, maxMagnitude))
+end
+```
+
+**Example: Display Top Frequencies:**
+```lua
+function gui()
+    if not getaudioenabled() then
+        return
+    end
+    
+    local fft = getaudiofft(256)
+    if not fft.magnitude or not fft.frequencyResolution then
+        return
+    end
+    
+    -- Collect significant frequencies
+    local freqs = {}
+    for i = 2, #fft.magnitude do  -- Skip DC (bin 1)
+        local mag = fft.magnitude[i]
+        if mag > 0.01 then  -- Threshold
+            local freq = (i - 1) * fft.frequencyResolution
+            table.insert(freqs, {freq = freq, mag = mag})
+        end
+    end
+    
+    -- Sort by magnitude
+    table.sort(freqs, function(a, b) return a.mag > b.mag end)
+    
+    -- Display top 5 frequencies
+    local y = 4
+    drawtext(4, y, "Top Frequencies:", 0x29)
+    y = y + 12
+    
+    for i = 1, math.min(5, #freqs) do
+        drawtext(4, y, string.format("%d. %.1f Hz (%.3f)", 
+            i, freqs[i].freq, freqs[i].mag), 0x27)
+        y = y + 10
+    end
+end
+```
+
+**Example: Frequency Band Analysis:**
+```lua
+function gui()
+    if not getaudioenabled() then
+        return
+    end
+    
+    local fft = getaudiofft(256)
+    if not fft.magnitude or not fft.frequencyResolution then
+        return
+    end
+    
+    -- Analyze frequency bands
+    local lowFreq = 0    -- 0-200 Hz
+    local midFreq = 0    -- 200-2000 Hz
+    local highFreq = 0   -- 2000+ Hz
+    
+    for i = 2, #fft.magnitude do
+        local freq = (i - 1) * fft.frequencyResolution
+        local mag = fft.magnitude[i]
+        
+        if freq < 200 then
+            lowFreq = lowFreq + mag
+        elseif freq < 2000 then
+            midFreq = midFreq + mag
+        else
+            highFreq = highFreq + mag
+        end
+    end
+    
+    -- Display frequency bands
+    drawtext(4, 4, string.format("Low (0-200 Hz): %.3f", lowFreq), 0x27)
+    drawtext(4, 14, string.format("Mid (200-2kHz): %.3f", midFreq), 0x37)
+    drawtext(4, 24, string.format("High (2kHz+): %.3f", highFreq), 0x2F)
 end
 ```
 
