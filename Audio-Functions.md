@@ -940,43 +940,251 @@ end
 
 ## Sample Conversion Helpers
 
-##### `audiosampletofloat(sample)`
+### `audiosampletofloat(sample)`
 Converts an audio sample (integer) to a normalized float value in the range -1.0 to 1.0. This is useful for floating-point audio processing, mathematical operations, and when working with normalized audio values.
 
 **Parameters:**
 - `sample` (integer, required): Audio sample value to convert
+  - Typically ranges from -32768 to 32767 (16-bit signed integer)
+  - Can accept values outside this range, but will be clamped to -1.0 to 1.0
 
 **Returns:**
 - `number` (float): Normalized float value between -1.0 and 1.0
+  - Value of 0.0 represents silence
+  - Positive values represent positive audio samples
+  - Negative values represent negative audio samples
+  - Values are clamped to prevent overflow
 
 **Notes:**
 - Normalizes based on 16-bit signed integer range (32768)
+- Formula: `floatValue = sample / 32768.0`
 - Output is clamped to -1.0 to 1.0 range
-- Use `floattosample()` to convert back
+- Useful for:
+  - Floating-point audio processing
+  - Mathematical operations on audio
+  - Normalized audio visualization
+  - Audio analysis and filtering
+- To convert back to integer, use `floattosample()`
 
-##### `floattosample(floatValue)`
+**Example: Basic Usage:**
+```lua
+local sample = getaudiosample()
+local floatVal = audiosampletofloat(sample)
+print(string.format("Sample: %d -> Float: %.6f", sample, floatVal))
+```
+
+### `floattosample(floatValue)`
 Converts a normalized float value (-1.0 to 1.0) back to an audio sample (integer). This is the inverse operation of `audiosampletofloat()`.
 
 **Parameters:**
 - `floatValue` (number, required): Normalized float value to convert
+  - Should be in range -1.0 to 1.0 (will be clamped if outside)
+  - 0.0 represents silence
+  - Positive values become positive samples
+  - Negative values become negative samples
 
 **Returns:**
 - `integer`: Audio sample value (typically -32768 to 32767)
+  - Clamped to prevent overflow
+  - Formula: `sample = floatValue * 32768.0` (rounded to integer)
 
-##### `audiosampletouint8(sample)`
+**Notes:**
+- Converts from normalized float range to 16-bit signed integer range
+- Input values are clamped to -1.0 to 1.0 before conversion
+- Output is clamped to -32768 to 32767 to prevent overflow
+- Useful for:
+  - Converting processed float audio back to integer samples
+  - Audio synthesis and generation
+  - Applying floating-point effects to audio
+- Round-trip conversion (sample -> float -> sample) may have small rounding errors
+
+**Example: Basic Usage:**
+```lua
+local floatVal = 0.5  -- Half amplitude
+local sample = floattosample(floatVal)
+print(string.format("Float: %.2f -> Sample: %d", floatVal, sample))
+-- Output: Float: 0.50 -> Sample: 16384
+```
+
+### `audiosampletouint8(sample)`
 Converts an audio sample (signed integer) to an 8-bit unsigned value (0-255). Useful for compatibility with 8-bit audio systems, visualization, or when working with unsigned audio formats.
 
-##### `uint8tosample(uint8Value)`
+**Parameters:**
+- `sample` (integer, required): Audio sample value to convert
+  - Typically ranges from -32768 to 32767 (16-bit signed)
+  - Zero (silence) maps to 128 (middle of 8-bit range)
+
+**Returns:**
+- `integer`: 8-bit unsigned value (0-255)
+  - Value 128 represents silence (zero crossing)
+  - Values 0-127 represent negative samples
+  - Values 129-255 represent positive samples
+
+**Notes:**
+- Conversion formula: `uint8 = (sample >> 8) + 128`
+- Zero (silence) maps to 128 (middle of unsigned range)
+- Maximum positive sample (32767) maps to 255
+- Minimum negative sample (-32768) maps to 0
+- Useful for:
+  - 8-bit audio processing
+  - Compatibility with legacy systems
+  - Audio visualization (8-bit color mapping)
+  - Compact audio storage
+- To convert back to signed sample, use `uint8tosample()`
+
+**Example: Basic Usage:**
+```lua
+local sample = getaudiosample()
+local uint8Val = audiosampletouint8(sample)
+print(string.format("Sample: %d -> Uint8: %d", sample, uint8Val))
+```
+
+### `uint8tosample(uint8Value)`
 Converts an 8-bit unsigned value (0-255) to an audio sample (signed integer). This is the inverse operation of `audiosampletouint8()`.
 
-##### `normalizeaudiosample(sample, [maxValue])`
+**Parameters:**
+- `uint8Value` (integer, required): 8-bit unsigned value to convert
+  - Should be in range 0-255 (will be clamped if outside)
+  - Value 128 represents silence (zero crossing)
+  - Values 0-127 represent negative samples
+  - Values 129-255 represent positive samples
+
+**Returns:**
+- `integer`: Audio sample value (typically -32768 to 32767)
+  - Clamped to prevent overflow
+  - Formula: `sample = (uint8Value - 128) << 8`
+
+**Notes:**
+- Converts from 8-bit unsigned range to 16-bit signed integer range
+- Input values are clamped to 0-255 before conversion
+- Value 128 (middle of range) maps to 0 (silence)
+- Maximum value (255) maps to 32512 (close to max positive)
+- Minimum value (0) maps to -32768 (max negative)
+- Useful for:
+  - Converting 8-bit audio to 16-bit samples
+  - Processing legacy audio formats
+  - Audio synthesis from 8-bit data
+- Round-trip conversion may have precision differences due to bit depth reduction
+
+**Example: Basic Usage:**
+```lua
+local uint8Val = 200  -- Positive sample
+local sample = uint8tosample(uint8Val)
+print(string.format("Uint8: %d -> Sample: %d", uint8Val, sample))
+```
+
+### `normalizeaudiosample(sample, [maxValue])`
 Normalizes an audio sample to a specific maximum value range. This is useful for scaling audio samples to different bit depths or volume levels.
 
-##### `monotostereo(monoSample)`
+**Parameters:**
+- `sample` (integer, required): Audio sample value to normalize
+  - Typically ranges from -32768 to 32767
+  - Can accept values outside this range
+- `maxValue` (number, optional, default: 32767): Maximum value for the normalization range
+  - Must be positive
+  - Determines the output range: -maxValue to +maxValue
+  - Common values:
+    - `127` for 8-bit signed range
+    - `32767` for 16-bit signed range
+    - `16383` for 14-bit range
+    - Custom values for volume scaling
+
+**Returns:**
+- `integer`: Normalized sample value
+  - Range: -maxValue to +maxValue
+  - Preserves the relative amplitude of the original sample
+  - Clamped to prevent overflow
+
+**Notes:**
+- Normalizes by first converting to float (-1.0 to 1.0), then scaling to the target range
+- Preserves the original sample's relative amplitude and sign
+- Useful for:
+  - Scaling audio to different bit depths
+  - Volume adjustment
+  - Audio format conversion
+  - Normalizing audio levels
+- Formula: `normalized = (sample / 32768.0) * maxValue`
+
+**Example: Basic Usage:**
+```lua
+local sample = 16384  -- Half amplitude
+local normalized8 = normalizeaudiosample(sample, 127)
+local normalized16 = normalizeaudiosample(sample, 32767)
+
+print(string.format("Original: %d", sample))
+print(string.format("Normalized to 8-bit: %d", normalized8))
+print(string.format("Normalized to 16-bit: %d", normalized16))
+```
+
+### `monotostereo(monoSample)`
 Converts a mono audio sample to stereo format by duplicating the sample to both left and right channels. Useful for converting mono audio sources to stereo output.
 
-##### `stereotomono(leftSample, rightSample)`
+**Parameters:**
+- `monoSample` (integer, required): Mono audio sample value
+  - Single sample value to be duplicated to both channels
+
+**Returns:**
+- `table`: Stereo sample table with the following structure:
+  - `left` (integer) - Left channel sample (same as input)
+  - `right` (integer) - Right channel sample (same as input)
+  - Both channels contain identical sample values
+
+**Notes:**
+- Simply duplicates the mono sample to both stereo channels
+- No panning or spatial processing is applied
+- Both channels receive identical values
+- Useful for:
+  - Converting mono audio to stereo format
+  - Ensuring stereo compatibility
+  - Audio format conversion
+  - Mono source playback through stereo system
+- To convert stereo back to mono, use `stereotomono()`
+
+**Example: Basic Usage:**
+```lua
+local monoSample = 1000
+local stereo = monotostereo(monoSample)
+
+print(string.format("Mono: %d -> Stereo: L=%d, R=%d", 
+    monoSample, stereo.left, stereo.right))
+-- Output: Mono: 1000 -> Stereo: L=1000, R=1000
+```
+
+### `stereotomono(leftSample, rightSample)`
 Converts stereo audio samples (left and right channels) to mono by averaging the two channels. Useful for downmixing stereo audio to mono or extracting a single channel representation.
+
+**Parameters:**
+- `leftSample` (integer, required): Left channel audio sample
+  - Typically ranges from -32768 to 32767
+- `rightSample` (integer, required): Right channel audio sample
+  - Typically ranges from -32768 to 32767
+
+**Returns:**
+- `integer`: Mono audio sample (average of left and right)
+  - Calculated as: `(leftSample + rightSample) / 2`
+  - Preserves overall amplitude while combining channels
+
+**Notes:**
+- Averages the left and right channels to create a mono representation
+- Simple arithmetic mean: `mono = (left + right) / 2`
+- Preserves the overall audio level while combining channels
+- Useful for:
+  - Downmixing stereo to mono
+  - Mono output compatibility
+  - Audio analysis (single channel representation)
+  - Reducing audio data size
+- To convert mono to stereo, use `monotostereo()`
+
+**Example: Basic Usage:**
+```lua
+local leftSample = 1000
+local rightSample = 2000
+local mono = stereotomono(leftSample, rightSample)
+
+print(string.format("Stereo: L=%d, R=%d -> Mono: %d", 
+    leftSample, rightSample, mono))
+-- Output: Stereo: L=1000, R=2000 -> Mono: 1500
+```
 
 ---
 
