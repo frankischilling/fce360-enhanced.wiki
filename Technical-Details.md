@@ -34,6 +34,44 @@
   - `0x29` - Medium bright green
 - See [Palette Reference](Palette-Reference) for complete color table
 
+## Script Timing
+
+Control how often your `script()` callback runs. The overlay still composites at 60 Hz; this only changes the `script()` cadence.
+
+### `setscriptinterval(ms)`
+Sets the callback interval for `script()`.
+
+**Parameters:**
+- `ms` (integer): Interval in milliseconds. Clamped to 16–1000 ms.
+
+**Returns:** Nothing
+
+**Notes:**
+- Default is 33 ms (~30 Hz).
+- Heavier scripts can set a slower interval (e.g., 100–250 ms). Lighter scripts can use 16 ms.
+- The interval resets to 33 ms when Lua is (re)initialized.
+
+**Example:**
+```lua
+-- Run script at ~10 Hz
+setscriptinterval(100)
+
+-- Later, restore to default
+setscriptinterval(33)
+```
+
+### `getscriptinterval()`
+Returns the current `script()` interval in milliseconds.
+
+**Returns:**
+- (integer): Current interval in milliseconds
+
+**Example:**
+```lua
+local ms = getscriptinterval()
+drawtext(4, 4, string.format("Interval: %d ms", ms), 0x39)
+```
+
 ## Performance
 
 - **Thread:** Scripts run on the main emulation thread
