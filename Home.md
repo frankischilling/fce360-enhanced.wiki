@@ -16,7 +16,7 @@ See [Setup](Setup) for detailed instructions.
 
 ### Getting Started
 - **[Setup](Setup)** - How to set up Lua scripting
-- **[Technical Details](Technical-Details)** - Lua version, update frequency, rendering details
+- **[Technical Details](Technical-Details)** - Lua version, update frequency, rendering details, script timing (`setscriptinterval()`, `getscriptinterval()`)
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 
 ### API Reference
@@ -26,6 +26,7 @@ See [Setup](Setup) for detailed instructions.
   - Text rendering: `drawtext()`, `drawtextwh()`, `drawtextscaled()`, `drawtextrotated()`
   - Shapes: `drawrect()`, `fillrect()`, `drawcircle()`, `fillcircle()`, `drawtriangle()`, etc.
   - Images: `drawimage()`, `drawimageindexed()`, `drawtile()`, `drawchrtile()`
+  - Screen operations: `clearscreen()`, `fillscreen()`, `screenshot()`
   - Drawing modes: `setdrawmode()`, `setclipregion()`, `setdrawcolor()`
 
 #### Memory Functions
@@ -58,7 +59,8 @@ See [Setup](Setup) for detailed instructions.
   - Reading: `getjoypad()`, `isbuttonpressed()`, `isxboxbuttonpressed()`
   - Writing: `setjoypad()`, `clearjoypad()`, `pressbutton()`, `releasebutton()`
   - Utilities: `getbuttonname()`, `getbuttonmask()`, `gethardwarejoypad()`
-  - Recording: `startinputrecording()`, `stopinputrecording()`, `playinputrecording()`
+- **[Input Recording Functions](Input-Recording-Functions)** - Capture and replay controller input (`startinputrecording()`, `stopinputrecording()`, `playinputrecording()`)
+  - Recording utilities integrate with `gethardwarejoypad()` for toggles and `setjoypad()` for scripted overrides
 
 #### State Management Functions
 - **[State Management Functions](State-Management-Functions)** - Save and load game states
