@@ -4,7 +4,9 @@ Callbacks are functions that your script defines, which the emulator will call a
 
 ## Required Callback
 
-### `script()`
+### `script`
+
+**Signature:** `script()`
 
 **Required callback** - Called every ~33ms (~30Hz) to execute your script logic. This is your main function and must be defined in your script.
 
@@ -62,7 +64,9 @@ end
 
 ## Optional Callbacks
 
-### `joypad(player, buttons)` *(Optional)*
+### `joypad`
+
+**Signature:** `joypad(player, buttons)` *(Optional)*
 
 Optional callback - Called when the emulator reads controller input. Allows you to intercept and modify button presses before they reach the game.
 
@@ -130,7 +134,9 @@ function joypad(player, buttons)
 end
 ```
 
-### `onaudiochannelchange(channel, enabled)` *(Optional)*
+### `onaudiochannelchange`
+
+**Signature:** `onaudiochannelchange(channel, enabled)` *(Optional)*
 
 Optional callback - Called automatically when an APU channel is enabled or disabled. This callback is triggered in real-time when the audio channel state changes, allowing scripts to react to audio events such as sound effects starting/stopping, music changes, or channel muting.
 
@@ -173,7 +179,9 @@ function onaudiochannelchange(channel, enabled)
 end
 ```
 
-### `beforeframe()` *(Optional)*
+### `beforeframe`
+
+**Signature:** `beforeframe()` *(Optional)*
 
 Optional callback - Called **before** input polling each frame. This is the ideal place to call `setjoypad()` and `clearjoypad()` for frame-accurate input control in TAS scripts.
 
