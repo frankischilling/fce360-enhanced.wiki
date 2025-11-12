@@ -16,88 +16,88 @@ See [Setup](Setup) for detailed instructions.
 
 ### Getting Started
 - **[Setup](Setup)** - How to set up Lua scripting
-- **[Technical Details](Technical-Details)** - Lua version, update frequency, rendering details, script timing (`setscriptinterval()`, `getscriptinterval()`)
+- **[Technical Details](Technical-Details)** - Lua version, update frequency, rendering details, script timing ([`setscriptinterval()`](Technical-Details#setscriptinterval), [`getscriptinterval()`](Technical-Details#getscriptinterval))
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 
 ### API Reference
 
 #### Drawing Functions
 - **[Drawing Functions](Drawing-Functions)** - Text, shapes, images, and graphics primitives
-  - **Text rendering:** `drawtext()`, `drawtextwh()`, `drawtextscaled()`, `drawtextrotated()`, `gettextwidth()`, `gettextheight()`, `drawtextbox()`
-  - **Basic drawing:** `drawpixel()`, `drawline()`, `drawthickline()`
-  - **Rectangles:** `drawrect()`, `fillrect()`, `clearrect()`
-  - **Screen operations:** `clearscreen()`, `fillscreen()`, `screenshot()`
-  - **Images:** `drawimage()`, `drawimageindexed()`, `drawtile()`, `drawchrtile()`
-  - **Drawing state:** `setdrawmode()`, `setclipregion()`, `clearclipregion()`, `setdrawcolor()`
-  - **Shapes:** `drawcircle()`, `fillcircle()`, `drawellipse()`, `fillellipse()`, `drawarc()`, `fillarc()`, `drawroundrect()`, `fillroundrect()`, `drawtriangle()`, `filltriangle()`, `drawpolygon()`, `drawpolyline()`, `fillpolygon()`
+  - **Text rendering:** [`drawtext()`](Drawing-Functions#drawtext), [`drawtextwh()`](Drawing-Functions#drawtextwh), [`drawtextscaled()`](Drawing-Functions#drawtextscaled), [`drawtextrotated()`](Drawing-Functions#drawtextrotated), [`gettextwidth()`](Drawing-Functions#gettextwidth), [`gettextheight()`](Drawing-Functions#gettextheight), [`drawtextbox()`](Drawing-Functions#drawtextbox)
+  - **Basic drawing:** [`drawpixel()`](Drawing-Functions#drawpixel), [`drawline()`](Drawing-Functions#drawline), [`drawthickline()`](Drawing-Functions#drawthickline)
+  - **Rectangles:** [`drawrect()`](Drawing-Functions#drawrect), [`fillrect()`](Drawing-Functions#fillrect), [`clearrect()`](Drawing-Functions#clearrect)
+  - **Screen operations:** [`clearscreen()`](Drawing-Functions#clearscreen), [`fillscreen()`](Drawing-Functions#fillscreen), [`screenshot()`](Drawing-Functions#screenshot)
+  - **Images:** [`drawimage()`](Drawing-Functions#drawimage), [`drawimageindexed()`](Drawing-Functions#drawimageindexed), [`drawtile()`](Drawing-Functions#drawtile), [`drawchrtile()`](Drawing-Functions#drawchrtile)
+  - **Drawing state:** [`setdrawmode()`](Drawing-Functions#setdrawmode), [`setclipregion()`](Drawing-Functions#setclipregion), [`clearclipregion()`](Drawing-Functions#clearclipregion), [`setdrawcolor()`](Drawing-Functions#setdrawcolor)
+  - **Shapes:** [`drawcircle()`](Drawing-Functions#drawcircle), [`fillcircle()`](Drawing-Functions#fillcircle), [`drawellipse()`](Drawing-Functions#drawellipse), [`fillellipse()`](Drawing-Functions#fillellipse), [`drawarc()`](Drawing-Functions#drawarc), [`fillarc()`](Drawing-Functions#fillarc), [`drawroundrect()`](Drawing-Functions#drawroundrect), [`fillroundrect()`](Drawing-Functions#fillroundrect), [`drawtriangle()`](Drawing-Functions#drawtriangle), [`filltriangle()`](Drawing-Functions#filltriangle), [`drawpolygon()`](Drawing-Functions#drawpolygon), [`drawpolyline()`](Drawing-Functions#drawpolyline), [`fillpolygon()`](Drawing-Functions#fillpolygon)
 
 #### Memory Functions
 - **[Memory Reading Functions](Memory-Functions#memory-reading-functions)** - Read and scan memory
-  - **Reading:** `readbyte()`, `readword()`, `readbytes()`, `readram()`
-  - **Memory info:** `getmemorytype()`, `ismemorywritable()`
-  - **Scanning:** `scanbyte()`, `scanword()`, `scanbytes()`, `findpattern()`, `scanchanged()`
-  - **Watchpoints:** `watchbyte()`, `unwatchbyte()`, `getmemorysnapshot()`
+  - **Reading:** [`readbyte()`](Memory-Functions#readbyte), [`readword()`](Memory-Functions#readword), [`readbytes()`](Memory-Functions#readbytes), [`readram()`](Memory-Functions#readram)
+  - **Memory info:** [`getmemorytype()`](Memory-Functions#getmemorytype), [`ismemorywritable()`](Memory-Functions#ismemorywritable)
+  - **Scanning:** [`scanbyte()`](Memory-Functions#scanbyte), [`scanword()`](Memory-Functions#scanword), [`scanbytes()`](Memory-Functions#scanbytes), [`findpattern()`](Memory-Functions#findpattern), [`scanchanged()`](Memory-Functions#scanchanged)
+  - **Watchpoints:** [`watchbyte()`](Memory-Functions#watchbyte), [`unwatchbyte()`](Memory-Functions#unwatchbyte), [`getmemorysnapshot()`](Memory-Functions#getmemorysnapshot)
 - **[Memory Writing Functions](Memory-Functions#memory-writing-functions)** - Modify memory
-  - **Writing:** `writebyte()`, `writeword()`, `writebytes()`, `writeprg()`
-  - **Bulk operations:** `fillbytes()`, `copybytes()`, `comparebytes()`
-  - **Backup/restore:** `backupbytes()`, `restorebytes()`
-  - **Bit operations:** `setbit()`, `clearbit()`, `togglebit()`, `testbit()`
+  - **Writing:** [`writebyte()`](Memory-Functions#writebyte), [`writeword()`](Memory-Functions#writeword), [`writebytes()`](Memory-Functions#writebytes), [`writeprg()`](Memory-Functions#writeprg)
+  - **Bulk operations:** [`fillbytes()`](Memory-Functions#fillbytes), [`copybytes()`](Memory-Functions#copybytes), [`comparebytes()`](Memory-Functions#comparebytes)
+  - **Backup/restore:** [`backupbytes()`](Memory-Functions#backupbytes), [`restorebytes()`](Memory-Functions#restorebytes)
+  - **Bit operations:** [`setbit()`](Memory-Functions#setbit), [`clearbit()`](Memory-Functions#clearbit), [`togglebit()`](Memory-Functions#togglebit), [`testbit()`](Memory-Functions#testbit)
 
 #### Audio Functions
 - **[Audio Functions](Audio-Functions)** - Audio analysis and processing
-  - **Status:** `getaudioenabled()`
-  - **Mixed audio:** `getaudiosample()`, `getaudiobuffer()`, `getaudiosampleleft()`, `getaudiosampleright()`, `getaudiofft()`
-  - **Channel-specific:** `getaudiochannel()`, `getaudiochannelsample()`, `getaudiochannelfft()`
-  - **Filtering:** `setaudiofilter()`, `getaudiofilter()`, `getaudiofiltered()`
-  - **Format conversion:** `audiosampletofloat()`, `floattosample()`, `audiosampletouint8()`, `uint8tosample()`, `normalizeaudiosample()`, `monotostereo()`, `stereotomono()`
+  - **Status:** [`getaudioenabled()`](Audio-Functions#getaudioenabled)
+  - **Mixed audio:** [`getaudiosample()`](Audio-Functions#getaudiosample), [`getaudiobuffer()`](Audio-Functions#getaudiobuffer), [`getaudiosampleleft()`](Audio-Functions#getaudiosampleleft), [`getaudiosampleright()`](Audio-Functions#getaudiosampleright), [`getaudiofft()`](Audio-Functions#getaudiofft)
+  - **Channel-specific:** [`getaudiochannel()`](Audio-Functions#getaudiochannel), [`getaudiochannelsample()`](Audio-Functions#getaudiochannelsample), [`getaudiochannelfft()`](Audio-Functions#getaudiochannelfft)
+  - **Filtering:** [`setaudiofilter()`](Audio-Functions#setaudiofilter), [`getaudiofilter()`](Audio-Functions#getaudiofilter), [`getaudiofiltered()`](Audio-Functions#getaudiofiltered)
+  - **Format conversion:** [`audiosampletofloat()`](Audio-Functions#audiosampletofloat), [`floattosample()`](Audio-Functions#floattosample), [`audiosampletouint8()`](Audio-Functions#audiosampletouint8), [`uint8tosample()`](Audio-Functions#uint8tosample), [`normalizeaudiosample()`](Audio-Functions#normalizeaudiosample), [`monotostereo()`](Audio-Functions#monotostereo), [`stereotomono()`](Audio-Functions#stereotomono)
 
 #### File I/O Functions
 - **[File I/O Functions](File-IO-Functions)** - File and directory management
-  - Reading: `readfile()`
-  - Writing: `writefile()`
-  - File info: `fileexists()`, `listfiles()`, `listdir()`
-  - Directory management: `mkdir()`, `rmdir()`, `rmfile()`
+  - **Reading:** [`readfile()`](File-IO-Functions#readfile)
+  - **Writing:** [`writefile()`](File-IO-Functions#writefile)
+  - **File info:** [`fileexists()`](File-IO-Functions#fileexists), [`listfiles()`](File-IO-Functions#listfiles), [`listdir()`](File-IO-Functions#listdir)
+  - **Directory management:** [`mkdir()`](File-IO-Functions#mkdir), [`rmdir()`](File-IO-Functions#rmdir), [`rmfile()`](File-IO-Functions#rmfile)
 
 #### Input Functions
 - **[Input Functions](Input-Functions)** - Controller input and manipulation
-  - **Reading:** `getjoypad()`, `isbuttonpressed()`, `isxboxbuttonpressed()`, `gethardwarejoypad()`
-  - **Writing:** `setjoypad()`, `clearjoypad()`, `pressbutton()`, `releasebutton()`
-  - **Utilities:** `getbuttonname()`, `getbuttonmask()`
+  - **Reading:** [`getjoypad()`](Input-Functions#getjoypad), [`isbuttonpressed()`](Input-Functions#isbuttonpressed), [`isxboxbuttonpressed()`](Input-Functions#isxboxbuttonpressed), [`gethardwarejoypad()`](Input-Functions#gethardwarejoypad)
+  - **Writing:** [`setjoypad()`](Input-Functions#setjoypad), [`clearjoypad()`](Input-Functions#clearjoypad), [`pressbutton()`](Input-Functions#pressbutton), [`releasebutton()`](Input-Functions#releasebutton)
+  - **Utilities:** [`getbuttonname()`](Input-Functions#getbuttonname), [`getbuttonmask()`](Input-Functions#getbuttonmask)
 - **[Input Recording Functions](Input-Recording-Functions)** - Capture and replay controller input
-  - `startinputrecording()`, `stopinputrecording()`, `playinputrecording()`
-  - Recording utilities integrate with `gethardwarejoypad()` for toggles and `setjoypad()` for scripted overrides
+  - [`startinputrecording()`](Input-Recording-Functions#startinputrecording), [`stopinputrecording()`](Input-Recording-Functions#stopinputrecording), [`playinputrecording()`](Input-Recording-Functions#playinputrecording)
+  - Recording utilities integrate with [`gethardwarejoypad()`](Input-Functions#gethardwarejoypad) for toggles and [`setjoypad()`](Input-Functions#setjoypad) for scripted overrides
 
 #### State Management Functions
 - **[State Management Functions](State-Management-Functions)** - Save and load game states
-  - Slot-based: `savestate()`, `loadstate()`, `hasstate()`
-  - File-based: `savestatefile()`, `loadstatefile()`
+  - **Slot-based:** [`savestate()`](State-Management-Functions#savestate), [`loadstate()`](State-Management-Functions#loadstate), [`hasstate()`](State-Management-Functions#hasstate)
+  - **File-based:** [`savestatefile()`](State-Management-Functions#savestatefile), [`loadstatefile()`](State-Management-Functions#loadstatefile)
 
 #### Monitoring Functions
 - **[Monitoring Functions](Monitoring-Functions)** - Performance and timing
-  - **FPS:** `getfps()`
-  - **Frame info:** `getframecount()`, `getelapsedframes()`, `getframecycles()`, `getelapsedtime()`
-  - **Timing:** `gettime()`, `gettimedelta()`, `sleepframes()`
-  - **Screen info:** `getscreenwidth()`, `getscreenheight()`, `getscreensize()`
+  - **FPS:** [`getfps()`](Monitoring-Functions#getfps)
+  - **Frame info:** [`getframecount()`](Monitoring-Functions#getframecount), [`getelapsedframes()`](Monitoring-Functions#getelapsedframes), [`getframecycles()`](Monitoring-Functions#getframecycles), [`getelapsedtime()`](Monitoring-Functions#getelapsedtime)
+  - **Timing:** [`gettime()`](Monitoring-Functions#gettime), [`gettimedelta()`](Monitoring-Functions#gettimedelta), [`sleepframes()`](Monitoring-Functions#sleepframes)
+  - **Screen info:** [`getscreenwidth()`](Monitoring-Functions#getscreenwidth), [`getscreenheight()`](Monitoring-Functions#getscreenheight), [`getscreensize()`](Monitoring-Functions#getscreensize)
 
 #### ROM Information Functions
 - **[ROM Information Functions](ROM-Info-Functions)** - Game and cartridge information
-  - ROM info: `getromname()`, `getromsize()`, `getprgsize()`, `getchrsize()`
-  - Mapper: `getmapper()`, `getmapperstring()`
-  - Features: `hasbattery()`
-  - Emulation state: `isframeadvancing()`, `isrewinding()`, `isfastforwarding()`
-  - Game Genie: `getgamegeniecode()`, `decodegamegenie()`
+  - **ROM info:** [`getromname()`](ROM-Info-Functions#getromname), [`getromsize()`](ROM-Info-Functions#getromsize), [`getprgsize()`](ROM-Info-Functions#getprgsize), [`getchrsize()`](ROM-Info-Functions#getchrsize)
+  - **Mapper:** [`getmapper()`](ROM-Info-Functions#getmapper), [`getmapperstring()`](ROM-Info-Functions#getmapperstring)
+  - **Features:** [`hasbattery()`](ROM-Info-Functions#hasbattery)
+  - **Emulation state:** [`isframeadvancing()`](ROM-Info-Functions#isframeadvancing), [`isrewinding()`](ROM-Info-Functions#isrewinding), [`isfastforwarding()`](ROM-Info-Functions#isfastforwarding)
+  - **Game Genie:** [`getgamegeniecode()`](ROM-Info-Functions#getgamegeniecode), [`decodegamegenie()`](ROM-Info-Functions#decodegamegenie)
 
 #### Color and Palette Functions
 - **[Color Functions](Color-Functions)** - Color manipulation and palette
-  - Palette: `getpalettecolor()`, `setpalettecolor()`, `getnescolor()`
-  - Color utilities: `getcolorrgb()`, `blendcolors()`
+  - **Palette:** [`getpalettecolor()`](Color-Functions#getpalettecolor), [`setpalettecolor()`](Color-Functions#setpalettecolor), [`getnescolor()`](Color-Functions#getnescolor)
+  - **Color utilities:** [`getcolorrgb()`](Color-Functions#getcolorrgb), [`blendcolors()`](Color-Functions#blendcolors)
 
 ### Callbacks and Scripting
 - **[Callbacks](Callbacks)** - Required and optional callback functions
-  - `script()` - Required main callback (formerly `gui()`)
-  - `joypad()` - Optional input modification callback
-  - `onaudiochannelchange()` - Optional audio event callback
-  - `beforeframe()` - Optional pre-frame callback
+  - [`script()`](Callbacks#script) - Required main callback (formerly `gui()`)
+  - [`joypad()`](Callbacks#joypad) - Optional input modification callback
+  - [`onaudiochannelchange()`](Callbacks#onaudiochannelchange) - Optional audio event callback
+  - [`beforeframe()`](Callbacks#beforeframe) - Optional pre-frame callback
 
 ### Examples and Reference
 - **[Complete Examples](Examples)** - Working example scripts
