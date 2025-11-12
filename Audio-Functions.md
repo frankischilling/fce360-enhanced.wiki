@@ -6,7 +6,9 @@ The FCE360 Enhanced audio API lets Lua scripts observe the mixed output that pla
 
 ## Mixed Output Functions
 
-### `getaudioenabled()`
+### `getaudioenabled`
+
+**Signature:** `getaudioenabled()`
 Checks whether the emulator's audio output is enabled. Returns `true` when sound generation is active and `false` when audio has been globally disabled. Ideal for scripts that respond to audio availability or need to pause timing when the user mutes sound.
 
 **Parameters:** None
@@ -34,7 +36,9 @@ function script()
 end
 ```
 
-### `getaudiosample([index])`
+### `getaudiosample`
+
+**Signature:** `getaudiosample([index])`
 Retrieves an audio sample from the emulator's final mix buffer. Can access any sample in the buffer by index, or returns the most recent sample by default. Returns the raw integer value that can be used for audio visualization, peak detection, or real-time audio analysis in Lua scripts.
 
 **Parameters:**
@@ -86,7 +90,9 @@ function gui()
 end
 ```
 
-### `getaudiobuffer([count])`
+### `getaudiobuffer`
+
+**Signature:** `getaudiobuffer([count])`
 Retrieves multiple audio samples from the buffer as a Lua table. Useful for waveform visualization, oscilloscope displays, and batch audio analysis operations.
 
 **Parameters:**
@@ -147,7 +153,9 @@ function gui()
 end
 ```
 
-### `getaudiosampleleft()`
+### `getaudiosampleleft`
+
+**Signature:** `getaudiosampleleft()`
 Retrieves the left channel audio sample from the emulator's final mix buffer. For NES (mono audio), this returns the same value as `getaudiosample()` since NES audio is mono and duplicated to both channels.
 
 **Parameters:** None
@@ -187,7 +195,9 @@ function gui()
 end
 ```
 
-### `getaudiosampleright()`
+### `getaudiosampleright`
+
+**Signature:** `getaudiosampleright()`
 Retrieves the right channel audio sample from the emulator's final mix buffer. For NES (mono audio), this returns the same value as `getaudiosample()` since NES audio is mono and duplicated to both channels.
 
 **Parameters:** None
@@ -231,7 +241,9 @@ end
 
 ## Per-Channel Analysis
 
-### `getaudiochannel(channel)`
+### `getaudiochannel`
+
+**Signature:** `getaudiochannel(channel)`
 Gets detailed state information for a specific NES APU (Audio Processing Unit) channel. Returns a table containing channel-specific properties such as enabled status, register values, length counters, and other channel parameters. Useful for audio analysis, channel monitoring, debugging audio issues, and creating detailed audio visualizations.
 
 **Parameters:**
@@ -337,7 +349,9 @@ function gui()
 end
 ```
 
-### `getaudiochannelsample(channel)`
+### `getaudiochannelsample`
+
+**Signature:** `getaudiochannelsample(channel)`
 Gets the last sample from a specific NES APU channel before mixing. This function extracts individual channel samples before they are combined into the final mixed audio output. Useful for channel-specific audio visualization, isolating individual channel waveforms, and analyzing each channel's contribution to the final mix.
 
 **Parameters:**
@@ -476,7 +490,9 @@ function gui()
 end
 ```
 
-### `getaudiochannelfft(channel, [size])`
+### `getaudiochannelfft`
+
+**Signature:** `getaudiochannelfft(channel, [size])`
 Performs Fast Fourier Transform (FFT) on samples from a specific NES APU channel and returns frequency domain data. This function performs channel-specific frequency analysis by analyzing individual channel samples before they are mixed into the final audio output. Uses a radix-2 FFT algorithm with Hanning window function to reduce spectral leakage. Channel samples are stored at frame rate (60 Hz) in a circular buffer, allowing for real-time frequency analysis of individual channels.
 
 **Parameters:**
@@ -657,7 +673,9 @@ end
 
 ## Spectral Analysis of Mixed Audio
 
-### `getaudiofft([size])`
+### `getaudiofft`
+
+**Signature:** `getaudiofft([size])`
 Performs Fast Fourier Transform (FFT) on audio samples and returns frequency domain data. This function converts time-domain audio samples into frequency-domain representation, allowing for spectrum analysis, frequency visualization, and audio frequency analysis. Uses a radix-2 FFT algorithm with Hanning window function to reduce spectral leakage.
 
 **Parameters:**
@@ -872,7 +890,9 @@ end
 
 ## Audio Filtering
 
-### `getaudiofiltered([filterType], [cutoff], [q], [filterId])`
+### `getaudiofiltered`
+
+**Signature:** `getaudiofiltered([filterType], [cutoff], [q], [filterId])`
 Applies real-time frequency filtering to audio samples and returns the filtered sample value. This function performs frequency filtering for analysis and visualization purposes. Uses a biquad (second-order IIR) filter for efficient real-time processing. **Note:** This function returns filtered samples for analysis only - it does not affect the actual audio output. To filter the audio that plays through speakers, use `setaudiofilter()` instead.
 
 **Parameters:**
@@ -894,7 +914,9 @@ Applies real-time frequency filtering to audio samples and returns the filtered 
 - Based on RBJ Audio EQ Cookbook formulas.
 - Useful for comparing original vs. filtered samples or drawing filtered waveforms.
 
-### `setaudiofilter(enabled, [filterType], [cutoff], [q])`
+### `setaudiofilter`
+
+**Signature:** `setaudiofilter(enabled, [filterType], [cutoff], [q])`
 Enables/disables and configures the audio output filter that affects actual audio playback. This function applies frequency filtering to the audio buffer before it's sent to the speakers, allowing you to hear the filtered audio in real-time. Uses a biquad (second-order IIR) filter for efficient processing.
 
 **Parameters:**
@@ -916,7 +938,9 @@ setaudiofilter(true, "lowpass", 1200.0, 0.707)
 setaudiofilter(false)  -- return to unfiltered audio
 ```
 
-### `getaudiofilter()`
+### `getaudiofilter`
+
+**Signature:** `getaudiofilter()`
 Gets the current audio output filter settings. Returns a table containing the enabled state, filter type, cutoff frequency, and Q factor of the output filter.
 
 **Parameters:** None
@@ -940,7 +964,9 @@ end
 
 ## Sample Conversion Helpers
 
-### `audiosampletofloat(sample)`
+### `audiosampletofloat`
+
+**Signature:** `audiosampletofloat(sample)`
 Converts an audio sample (integer) to a normalized float value in the range -1.0 to 1.0. This is useful for floating-point audio processing, mathematical operations, and when working with normalized audio values.
 
 **Parameters:**
@@ -973,7 +999,9 @@ local floatVal = audiosampletofloat(sample)
 print(string.format("Sample: %d -> Float: %.6f", sample, floatVal))
 ```
 
-### `floattosample(floatValue)`
+### `floattosample`
+
+**Signature:** `floattosample(floatValue)`
 Converts a normalized float value (-1.0 to 1.0) back to an audio sample (integer). This is the inverse operation of `audiosampletofloat()`.
 
 **Parameters:**
@@ -1006,7 +1034,9 @@ print(string.format("Float: %.2f -> Sample: %d", floatVal, sample))
 -- Output: Float: 0.50 -> Sample: 16384
 ```
 
-### `audiosampletouint8(sample)`
+### `audiosampletouint8`
+
+**Signature:** `audiosampletouint8(sample)`
 Converts an audio sample (signed integer) to an 8-bit unsigned value (0-255). Useful for compatibility with 8-bit audio systems, visualization, or when working with unsigned audio formats.
 
 **Parameters:**
@@ -1039,7 +1069,9 @@ local uint8Val = audiosampletouint8(sample)
 print(string.format("Sample: %d -> Uint8: %d", sample, uint8Val))
 ```
 
-### `uint8tosample(uint8Value)`
+### `uint8tosample`
+
+**Signature:** `uint8tosample(uint8Value)`
 Converts an 8-bit unsigned value (0-255) to an audio sample (signed integer). This is the inverse operation of `audiosampletouint8()`.
 
 **Parameters:**
@@ -1073,7 +1105,9 @@ local sample = uint8tosample(uint8Val)
 print(string.format("Uint8: %d -> Sample: %d", uint8Val, sample))
 ```
 
-### `normalizeaudiosample(sample, [maxValue])`
+### `normalizeaudiosample`
+
+**Signature:** `normalizeaudiosample(sample, [maxValue])`
 Normalizes an audio sample to a specific maximum value range. This is useful for scaling audio samples to different bit depths or volume levels.
 
 **Parameters:**
@@ -1116,7 +1150,9 @@ print(string.format("Normalized to 8-bit: %d", normalized8))
 print(string.format("Normalized to 16-bit: %d", normalized16))
 ```
 
-### `monotostereo(monoSample)`
+### `monotostereo`
+
+**Signature:** `monotostereo(monoSample)`
 Converts a mono audio sample to stereo format by duplicating the sample to both left and right channels. Useful for converting mono audio sources to stereo output.
 
 **Parameters:**
@@ -1150,7 +1186,9 @@ print(string.format("Mono: %d -> Stereo: L=%d, R=%d",
 -- Output: Mono: 1000 -> Stereo: L=1000, R=1000
 ```
 
-### `stereotomono(leftSample, rightSample)`
+### `stereotomono`
+
+**Signature:** `stereotomono(leftSample, rightSample)`
 Converts stereo audio samples (left and right channels) to mono by averaging the two channels. Useful for downmixing stereo audio to mono or extracting a single channel representation.
 
 **Parameters:**
