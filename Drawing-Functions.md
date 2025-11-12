@@ -4,7 +4,9 @@ Complete reference for all drawing functions available in the Lua API. These fun
 
 ## Text Functions
 
-### `drawtext(x, y, text [, color])`
+### `drawtext`
+
+**Signature:** `drawtext(x, y, text [, color])`
 Draws **borderless** text on the screen overlay using FCEUX's built-in font renderer. This function draws only the glyph pixels (characters) with no background, outline, or shadow.
 
 **Parameters:**
@@ -16,7 +18,7 @@ Draws **borderless** text on the screen overlay using FCEUX's built-in font rend
 **Returns:** Nothing
 
 **Notes:**
-- Text is drawn using an 8×8 pixel font. Each character occupies 8 pixels horizontally.
+- Text is drawn using an 8Ã—8 pixel font. Each character occupies 8 pixels horizontally.
 - **Borderless rendering:** This function draws only the glyph pixels with no background, outline, or shadow effects. For text with borders/outlines, use `drawtextwh()`.
 - Coordinates (0, 0) represent the top-left corner of the screen.
 - Text drawn outside the visible area (0-255, 0-239) will be clipped automatically.
@@ -30,7 +32,9 @@ drawtext(100, 120, "Score: 1000", 0x39)     -- Yellow-green text centered (no bo
 drawtext(4, 232, "Bottom text", 0x20)       -- Near bottom of screen (no border)
 ```
 
-### `drawtextwh(x, y, text, color, max_w, max_h, border)`
+### `drawtextwh`
+
+**Signature:** `drawtextwh(x, y, text, color, max_w, max_h, border)`
 Draws text on the screen overlay with width/height clipping, multi-line support, and optional borders/outlines. This is the advanced text rendering function that supports bordered text for better visibility.
 
 **Parameters:**
@@ -48,10 +52,10 @@ Draws text on the screen overlay with width/height clipping, multi-line support,
 **Returns:** Nothing
 
 **Notes:**
-- Text is drawn using an 8×8 pixel font. Each character occupies 8 pixels horizontally.
+- Text is drawn using an 8Ã—8 pixel font. Each character occupies 8 pixels horizontally.
 - **Multi-line support:** Use newline characters (`\n`) in the text string to create multi-line displays. Text automatically wraps within `max_w` pixels.
 - **Border rendering:** When `border > 0`, the function draws a dimmed background (using palette indices 0xC1, 0xD1, 0xCF) around text for improved contrast and readability. Border style 2 provides the thickest outline for maximum visibility.
-- **Borderless mode (`border = 0`):** When border is 0, the function proactively clears the specified `max_w × max_h` area before drawing to prevent ghosting from previous frames, then draws only the glyph pixels.
+- **Borderless mode (`border = 0`):** When border is 0, the function proactively clears the specified `max_w Ã— max_h` area before drawing to prevent ghosting from previous frames, then draws only the glyph pixels.
 - Coordinates (0, 0) represent the top-left corner of the screen.
 - Text drawn outside the visible area (0-255, 0-239) will be clipped automatically.
 - The overlay is composited on top of the NES frame, so Lua-drawn text appears above game graphics.
@@ -79,7 +83,9 @@ drawtextwh(10, 120, "Status:\nHealth: 100\nScore: 5000", 0x39, 110, 50, 1)
 - **`border = 1`:** Thin outline provides good contrast on most backgrounds. Slightly dimmed background.
 - **`border = 2`:** Thick outline with enhanced background for maximum readability. Best for text over complex or moving backgrounds.
 
-### `drawtextscaled(x, y, text, color, scaleX, scaleY)`
+### `drawtextscaled`
+
+**Signature:** `drawtextscaled(x, y, text, color, scaleX, scaleY)`
 Draws text on the screen overlay with custom X and Y scaling. This function allows you to render text at different sizes, from smaller (0.5x) to much larger (4.0x), with independent horizontal and vertical scaling for special effects.
 
 **Parameters:**
@@ -93,7 +99,7 @@ Draws text on the screen overlay with custom X and Y scaling. This function allo
 **Returns:** Nothing
 
 **Notes:**
-- Text is drawn using an 8×8 pixel font. Each character is scaled independently based on `scaleX` and `scaleY`.
+- Text is drawn using an 8Ã—8 pixel font. Each character is scaled independently based on `scaleX` and `scaleY`.
 - **Scaling method:** Uses nearest-neighbor scaling, where each source pixel is expanded to a block of pixels. This provides crisp, pixelated scaling suitable for retro-style graphics.
 - **Scale range:** Both `scaleX` and `scaleY` are clamped to the range 0.5-4.0. Values below 0.5 are set to 0.5, values above 4.0 are set to 4.0.
 - **Anisotropic scaling:** You can use different values for `scaleX` and `scaleY` to create wide or tall text effects (e.g., `scaleX=2.0, scaleY=1.0` for wide text, or `scaleX=1.0, scaleY=2.0` for tall text).
@@ -131,7 +137,9 @@ drawtextscaled(4, 150, "Aniso", 0x26, 1.5, 2.5)
 drawtextscaled(4, 180, "Line 1\nLine 2\nLine 3", 0x20, 1.5, 1.5)
 ```
 
-### `drawtextrotated(x, y, text, color, angle)`
+### `drawtextrotated`
+
+**Signature:** `drawtextrotated(x, y, text, color, angle)`
 Draws text on the screen overlay rotated by a specified angle in degrees. The text rotates around its top-left origin point (x, y).
 
 **Parameters:**
@@ -139,21 +147,21 @@ Draws text on the screen overlay rotated by a specified angle in degrees. The te
 - `y` (integer): Y coordinate (0-239). NES vertical resolution is 240 pixels. This is the rotation origin point.
 - `text` (string): Text string to display. Supports newline characters (`\n`) for multi-line text.
 - `color` (integer): Palette color index. Valid range is 0x00-0x3F (automatically mapped to NES palette range).
-- `angle` (integer): Rotation angle in degrees. Valid range is 0-360. Values outside this range are automatically normalized (e.g., 370° becomes 10°, -10° becomes 350°).
+- `angle` (integer): Rotation angle in degrees. Valid range is 0-360. Values outside this range are automatically normalized (e.g., 370Â° becomes 10Â°, -10Â° becomes 350Â°).
 
 **Returns:** Nothing
 
 **Notes:**
 - **Rotation origin:** Text rotates around the (x, y) point, which is the top-left corner of the unrotated text.
 - **Angle convention:** 
-  - `0°` = Text points right (normal, unrotated)
-  - `90°` = Text points down (rotated 90° clockwise)
-  - `180°` = Text points left (upside down)
-  - `270°` = Text points up (rotated 270° clockwise)
-- **Angle wrapping:** Angles are automatically normalized to 0-360 range. Negative angles and angles > 360 are wrapped (e.g., -10° → 350°, 370° → 10°).
+  - `0Â°` = Text points right (normal, unrotated)
+  - `90Â°` = Text points down (rotated 90Â° clockwise)
+  - `180Â°` = Text points left (upside down)
+  - `270Â°` = Text points up (rotated 270Â° clockwise)
+- **Angle wrapping:** Angles are automatically normalized to 0-360 range. Negative angles and angles > 360 are wrapped (e.g., -10Â° â†’ 350Â°, 370Â° â†’ 10Â°).
 - **Multi-line support:** Use newline characters (`\n`) in the text string to create multi-line displays. Each line advances 8 pixels vertically in the unrotated coordinate space.
 - **Borderless rendering:** This function draws only the glyph pixels with no background, outline, or shadow effects (similar to `drawtext()`).
-- **Performance:** For unrotated text (angle = 0°), the function uses a fast path that calls `drawtext()` directly for better performance.
+- **Performance:** For unrotated text (angle = 0Â°), the function uses a fast path that calls `drawtext()` directly for better performance.
 - **Clipping:** Rotated text pixels are individually clipped to the screen bounds (0-255, 0-239). Text that rotates outside the visible area will be clipped.
 - **Blending:** Rotated text respects the current drawing mode set by `setdrawmode()`.
 - Coordinates (0, 0) represent the top-left corner of the screen.
@@ -183,7 +191,9 @@ function script()
 end
 ```
 
-### `gettextwidth(text)`
+### `gettextwidth`
+
+**Signature:** `gettextwidth(text)`
 Returns the pixel width of the longest line in a text string, using the same variable-width font metrics as the text drawing functions. This is useful for centering text, calculating layout, and determining if text will fit in a given space.
 
 **Parameters:**
@@ -194,7 +204,7 @@ Returns the pixel width of the longest line in a text string, using the same var
 **Notes:**
 - **Variable-width font:** Uses the same font metrics (`Font6x7` + `JoedCharWidth`) as `drawtext()`, `drawtextwh()`, `drawtextscaled()`, and `drawtextrotated()`, so measurements match exactly how text is rendered.
 - **Multi-line handling:** For text with newlines, returns the width of the longest line, not the total width of all lines.
-- **Tab handling:** Tab characters (`\t`) are treated as 4 spaces. The width of a tab is calculated as 4 × the width of a space character.
+- **Tab handling:** Tab characters (`\t`) are treated as 4 spaces. The width of a tab is calculated as 4 Ã— the width of a space character.
 - **Empty strings:** Returns 0 for empty strings or strings containing only whitespace/newlines.
 - **Carriage returns:** Carriage return characters (`\r`) are ignored (handles Windows-style line endings `\r\n`).
 - **Non-printable characters:** Characters that don't map to valid font glyphs contribute 0 pixels to the width.
@@ -217,7 +227,9 @@ local centerX = 128 - math.floor(textWidth / 2)  -- Screen center is 128
 drawtext(centerX, 120, text, 0x20)
 ```
 
-### `gettextheight(text)`
+### `gettextheight`
+
+**Signature:** `gettextheight(text)`
 Returns the pixel height of a text string, calculated as the number of lines multiplied by 8 pixels (the glyph height). This is useful for calculating vertical layout, determining if text will fit in a given height, and positioning multi-line text.
 
 **Parameters:**
@@ -254,7 +266,9 @@ local centerY = 120 - math.floor(textHeight / 2)  -- Screen center is 120
 drawtext(4, centerY, text, 0x20)
 ```
 
-### `drawtextbox(x, y, width, height, text, color, bgColor, borderColor)`
+### `drawtextbox`
+
+**Signature:** `drawtextbox(x, y, width, height, text, color, bgColor, borderColor)`
 Draws text in a bordered box with an optional background. This is useful for creating dialog boxes, message displays, info panels, and other UI elements that need visual boundaries.
 
 **Parameters:**
@@ -299,7 +313,9 @@ drawtextbox(120, 10, 100, 60, "Line 1\nLine 2\nLine 3", 0x20, 0x10, 0x20)
 
 ## Basic Drawing Functions
 
-### `drawpixel(x, y, color)`
+### `drawpixel`
+
+**Signature:** `drawpixel(x, y, color)`
 Draws a single pixel at the specified coordinates.
 
 **Parameters:**
@@ -326,7 +342,9 @@ end
 drawpixel(128, 120, 0x20)  -- Bright white pixel at screen center
 ```
 
-### `drawline(x1, y1, x2, y2, color)`
+### `drawline`
+
+**Signature:** `drawline(x1, y1, x2, y2, color)`
 Draws a line between two points using Bresenham's line algorithm.
 
 **Parameters:**
@@ -359,7 +377,9 @@ drawline(250, 80, 200, 80, 0x39)    -- Bottom
 drawline(200, 80, 200, 30, 0x39)    -- Left
 ```
 
-### `drawthickline(x1, y1, x2, y2, thickness, color)`
+### `drawthickline`
+
+**Signature:** `drawthickline(x1, y1, x2, y2, thickness, color)`
 Draws a thick line between two points with a specified thickness using perpendicular line segments.
 
 **Parameters:**
@@ -398,7 +418,9 @@ drawthickline(128, 100, 128, 140, 3, 0x20)  -- Vertical thick line
 
 ## Rectangle Functions
 
-### `drawrect(x, y, w, h, color)`
+### `drawrect`
+
+**Signature:** `drawrect(x, y, w, h, color)`
 Draws a rectangle outline (border only) at the specified position and size.
 
 **Parameters:**
@@ -427,7 +449,9 @@ drawrect(10, 50, 60, 40, 0x20)  -- Bright white outline rectangle
 drawrect(5, 115, 120, 60, 0x20) -- Bright white border around panel
 ```
 
-### `fillrect(x, y, w, h, color)`
+### `fillrect`
+
+**Signature:** `fillrect(x, y, w, h, color)`
 Draws a filled rectangle (solid color) at the specified position and size.
 
 **Parameters:**
@@ -462,7 +486,9 @@ fillrect(5, 115, 120, 60, 0x10)       -- Light gray background
 drawrect(5, 115, 120, 60, 0x20)      -- Bright white border around panel
 ```
 
-### `clearrect(x, y, w, h)`
+### `clearrect`
+
+**Signature:** `clearrect(x, y, w, h)`
 Clears a rectangle area, making it transparent (removes any overlay content in that region).
 
 **Parameters:**
@@ -496,7 +522,9 @@ clearrect(6, 170, 80, 8)  -- Clear FPS text area
 drawtext(6, 170, string.format("FPS: %.1f", fps), 0x39)
 ```
 
-### `clearscreen()`
+### `clearscreen`
+
+**Signature:** `clearscreen()`
 Clears the entire overlay screen, making it transparent (removes all overlay content).
 
 **Parameters:** None
@@ -504,7 +532,7 @@ Clears the entire overlay screen, making it transparent (removes all overlay con
 **Returns:** Nothing
 
 **Notes:**
-- Clears the entire overlay buffer (256×240 pixels) by setting all pixels to 0 (transparent).
+- Clears the entire overlay buffer (256Ã—240 pixels) by setting all pixels to 0 (transparent).
 - Equivalent to calling `clearrect(0, 0, 256, 240)`, but more efficient.
 - Useful for full screen clears when you want to start fresh each frame.
 - Clearing sets pixels to transparent, which means they won't overwrite the NES frame during compositing.
@@ -520,7 +548,9 @@ drawtext(10, 10, "Score: " .. score, 0x39)
 fillrect(10, 20, 100, 8, 0x16)
 ```
 
-### `fillscreen(color)`
+### `fillscreen`
+
+**Signature:** `fillscreen(color)`
 Fills the entire overlay screen with a specified color.
 
 **Parameters:**
@@ -529,11 +559,11 @@ Fills the entire overlay screen with a specified color.
 **Returns:** Nothing
 
 **Notes:**
-- Fills the entire overlay buffer (256×240 pixels) with the specified color.
+- Fills the entire overlay buffer (256Ã—240 pixels) with the specified color.
 - Equivalent to calling `fillrect(0, 0, 256, 240, color)`, but more efficient.
 - Respects the current drawing mode (normal, add, subtract, multiply, alpha) set by `setdrawmode()`.
 - Useful for screen overlays, fade effects, and full-screen color fills.
-- The color is automatically mapped to the overlay format (0x00-0x3F → 0x80-0xBF).
+- The color is automatically mapped to the overlay format (0x00-0x3F â†’ 0x80-0xBF).
 - Unlike `clearscreen()`, this fills with a visible color rather than making pixels transparent.
 
 **Example:**
@@ -547,7 +577,9 @@ fillscreen(0x16)  -- Semi-transparent red overlay
 setdrawmode("normal")  -- Reset to normal
 ```
 
-### `screenshot([filename])`
+### `screenshot`
+
+**Signature:** `screenshot([filename])`
 Takes a screenshot of the current frame, including all overlays and Lua-drawn content. Screenshots are saved as PNG files to the `game:\snaps` directory.
 
 **Parameters:**
@@ -638,7 +670,9 @@ end
 
 ## Image Functions
 
-### `drawimage(x, y, imageData, width, height)`
+### `drawimage`
+
+**Signature:** `drawimage(x, y, imageData, width, height)`
 Draws an image from a table of color values (byte data).
 
 **Parameters:**
@@ -670,7 +704,9 @@ local spriteData = {
 drawimage(10, 10, spriteData, 8, 8)
 ```
 
-### `drawimageindexed(x, y, imageData, palette, width, height)`
+### `drawimageindexed`
+
+**Signature:** `drawimageindexed(x, y, imageData, palette, width, height)`
 Draws an image using indexed palette mapping. The image data contains palette indices that are looked up in a separate palette table to get the actual color values.
 
 **Parameters:**
@@ -714,7 +750,9 @@ local palette2 = {0x20, 0x16, 0x26, 0x37}  -- Different color scheme
 drawimageindexed(100, 10, spriteData, palette2, 8, 8)
 ```
 
-### `drawtile(x, y, tileIndex, paletteIndex)`
+### `drawtile`
+
+**Signature:** `drawtile(x, y, tileIndex, paletteIndex)`
 Draws a single NES tile (8x8 pixels) directly from the PPU pattern table.
 
 **Parameters:**
@@ -748,7 +786,9 @@ for i = 0, 15 do
 end
 ```
 
-### `drawchrtile(x, y, tileIndex, paletteIndex)`
+### `drawchrtile`
+
+**Signature:** `drawchrtile(x, y, tileIndex, paletteIndex)`
 Draws a single NES tile (8x8 pixels) directly from the cartridge CHR-ROM data.
 
 **Parameters:**
@@ -784,7 +824,9 @@ end
 
 ## Drawing State Functions
 
-### `setdrawmode(mode)`
+### `setdrawmode`
+
+**Signature:** `setdrawmode(mode)`
 Sets the drawing mode for all subsequent drawing operations. This allows you to control how pixels are blended when drawn on top of existing overlay content.
 
 **Parameters:**
@@ -825,7 +867,9 @@ setdrawmode("normal")
 drawtext(4, 4, "Blend mode test", 0x39)
 ```
 
-### `setclipregion(x, y, width, height)`
+### `setclipregion`
+
+**Signature:** `setclipregion(x, y, width, height)`
 Sets a clipping region (scissor test) for all subsequent drawing operations. Pixels drawn outside the clipping region will be ignored, effectively creating a "window" where drawing is allowed.
 
 **Parameters:**
@@ -860,7 +904,9 @@ fillrect(40, 40, 120, 100, 0x16)  -- Red / orange-red rectangle (clipped)
 setclipregion(0, 0, 256, 240)
 ```
 
-### `clearclipregion()`
+### `clearclipregion`
+
+**Signature:** `clearclipregion()`
 Clears the clipping region, disabling clipping for all subsequent drawing operations. After calling this function, drawing will work across the entire screen without any restrictions.
 
 **Parameters:** None
@@ -889,7 +935,9 @@ clearclipregion()
 fillrect(10, 10, 30, 30, 0x20)  -- Bright white rectangle (now visible)
 ```
 
-### `setdrawcolor(color)`
+### `setdrawcolor`
+
+**Signature:** `setdrawcolor(color)`
 Sets the default drawing color for drawing functions that don't specify a color parameter. This provides a global color setting that can be used by drawing functions when color is optional.
 
 **Parameters:**
@@ -918,7 +966,9 @@ setdrawcolor(0x20)
 
 ## Shape Functions
 
-### `drawcircle(x, y, radius, color)`
+### `drawcircle`
+
+**Signature:** `drawcircle(x, y, radius, color)`
 Draws a circle outline at the specified center position and radius.
 
 **Parameters:**
@@ -950,7 +1000,9 @@ for i = 5, 25, 5 do
 end
 ```
 
-### `fillcircle(x, y, radius, color)`
+### `fillcircle`
+
+**Signature:** `fillcircle(x, y, radius, color)`
 Draws a filled circle (solid color) at the specified center position and radius.
 
 **Parameters:**
@@ -982,7 +1034,9 @@ fillcircle(128, 120, 15, 0x16)    -- Red / orange-red circle inside
 fillcircle(128, 120, 5, 0x20)     -- Bright white center
 ```
 
-### `drawellipse(x, y, rx, ry, color)`
+### `drawellipse`
+
+**Signature:** `drawellipse(x, y, rx, ry, color)`
 Draws an ellipse outline at the specified center position with separate horizontal and vertical radii.
 
 **Parameters:**
@@ -1017,7 +1071,9 @@ drawellipse(50, 120, 20, 40, 0x29)     -- Tall medium bright green ellipse
 drawellipse(128, 120, 30, 30, 0x39)    -- Circle (yellow-green)
 ```
 
-### `fillellipse(x, y, rx, ry, color)`
+### `fillellipse`
+
+**Signature:** `fillellipse(x, y, rx, ry, color)`
 Draws a filled ellipse (solid color) at the specified center position with separate horizontal and vertical radii.
 
 **Parameters:**
@@ -1032,7 +1088,7 @@ Draws a filled ellipse (solid color) at the specified center position with separ
 **Notes:**
 - Coordinates (0, 0) represent the top-left corner of the screen.
 - The ellipse is completely filled with the specified color (solid ellipse).
-- Uses distance calculation with the ellipse equation to determine which pixels are inside the ellipse: `(dx²/rx²) + (dy²/ry²) ≤ 1`
+- Uses distance calculation with the ellipse equation to determine which pixels are inside the ellipse: `(dxÂ²/rxÂ²) + (dyÂ²/ryÂ²) â‰¤ 1`
 - When `rx == ry`, the ellipse is a circle (same result as `fillcircle()`).
 - When `rx > ry`, the ellipse is wider than tall (horizontal ellipse).
 - When `rx < ry`, the ellipse is taller than wide (vertical ellipse).
@@ -1053,7 +1109,9 @@ fillellipse(50, 120, 20, 40, 0x29)     -- Filled tall medium bright green ellips
 fillellipse(128, 120, 30, 30, 0x39)    -- Filled circle (yellow-green)
 ```
 
-### `drawarc(x, y, radius, startAngle, endAngle, color)`
+### `drawarc`
+
+**Signature:** `drawarc(x, y, radius, startAngle, endAngle, color)`
 Draws a circular arc outline (portion of a circle) between two angles.
 
 **Parameters:**
@@ -1070,9 +1128,9 @@ Draws a circular arc outline (portion of a circle) between two angles.
 - Coordinates (0, 0) represent the top-left corner of the screen.
 - The arc is drawn as an outline only (border), not filled.
 - Uses the midpoint circle algorithm with angle filtering to draw only the arc segment.
-- **Angle system:** 0° = right (east), 90° = down (south), 180° = left (west), 270° = up (north), 360° = right (same as 0°).
+- **Angle system:** 0Â° = right (east), 90Â° = down (south), 180Â° = left (west), 270Â° = up (north), 360Â° = right (same as 0Â°).
 - Angles are normalized to 0-360 range automatically.
-- Supports wrap-around arcs (e.g., arc from 350° to 10° crosses the 0°/360° boundary).
+- Supports wrap-around arcs (e.g., arc from 350Â° to 10Â° crosses the 0Â°/360Â° boundary).
 - When `startAngle == endAngle`, draws a full circle (same result as `drawcircle()`).
 - Pixels drawn outside the visible area (0-255, 0-239) are ignored (silently clipped).
 - The overlay is composited on top of the NES frame, so Lua-drawn arcs appear above game graphics.
@@ -1081,16 +1139,18 @@ Draws a circular arc outline (portion of a circle) between two angles.
 **Example:**
 ```lua
 -- Draw quadrant arcs (four corners)
-drawarc(128, 120, 30, 0, 90, 0x20)    -- Top-right quadrant (0° to 90°)
-drawarc(128, 120, 30, 90, 180, 0x26)  -- Top-left quadrant (90° to 180°)
-drawarc(128, 120, 30, 180, 270, 0x29) -- Bottom-left quadrant (180° to 270°)
-drawarc(128, 120, 30, 270, 360, 0x37) -- Bottom-right quadrant (270° to 360°)
+drawarc(128, 120, 30, 0, 90, 0x20)    -- Top-right quadrant (0Â° to 90Â°)
+drawarc(128, 120, 30, 90, 180, 0x26)  -- Top-left quadrant (90Â° to 180Â°)
+drawarc(128, 120, 30, 180, 270, 0x29) -- Bottom-left quadrant (180Â° to 270Â°)
+drawarc(128, 120, 30, 270, 360, 0x37) -- Bottom-right quadrant (270Â° to 360Â°)
 
 -- Progress indicator (75% of circle)
 drawarc(128, 120, 40, 0, 270, 0x39)    -- Large arc covering 270 degrees
 ```
 
-### `fillarc(x, y, radius, startAngle, endAngle, color)`
+### `fillarc`
+
+**Signature:** `fillarc(x, y, radius, startAngle, endAngle, color)`
 Draws a filled circular arc (pie slice) between two angles.
 
 **Parameters:**
@@ -1107,9 +1167,9 @@ Draws a filled circular arc (pie slice) between two angles.
 - Coordinates (0, 0) represent the top-left corner of the screen.
 - The arc is drawn as a filled shape (pie slice), filling all pixels within the angle range and radius.
 - Uses distance calculation and angle filtering to determine which pixels to fill.
-- **Angle system:** 0° = right (east), 90° = down (south), 180° = left (west), 270° = up (north), 360° = right (same as 0°).
+- **Angle system:** 0Â° = right (east), 90Â° = down (south), 180Â° = left (west), 270Â° = up (north), 360Â° = right (same as 0Â°).
 - Angles are normalized to 0-360 range automatically.
-- Supports wrap-around arcs (e.g., arc from 350° to 10° crosses the 0°/360° boundary).
+- Supports wrap-around arcs (e.g., arc from 350Â° to 10Â° crosses the 0Â°/360Â° boundary).
 - When `startAngle == endAngle`, fills a full circle (same result as `fillcircle()`).
 - Pixels drawn outside the visible area (0-255, 0-239) are ignored (silently clipped).
 - The overlay is composited on top of the NES frame, so Lua-drawn arcs appear above game graphics.
@@ -1129,7 +1189,9 @@ fillarc(206, 120, 30, 0, 180, 0x21)    -- 50% progress (light blue)
 fillarc(128, 120, 30, 0, 270, 0x28)    -- 75% progress (yellow)
 ```
 
-### `drawroundrect(x, y, w, h, radius, color)`
+### `drawroundrect`
+
+**Signature:** `drawroundrect(x, y, w, h, radius, color)`
 Draws a rounded rectangle outline (rectangle with rounded corners).
 
 **Parameters:**
@@ -1167,7 +1229,9 @@ drawroundrect(150, 10, 60, 40, 15, 0x29) -- Medium bright green outline, radius 
 drawroundrect(10, 170, 80, 30, 0, 0x2B)   -- Aqua-green outline, radius 0
 ```
 
-### `fillroundrect(x, y, w, h, radius, color)`
+### `fillroundrect`
+
+**Signature:** `fillroundrect(x, y, w, h, radius, color)`
 Draws a filled rounded rectangle (rectangle with rounded corners, filled interior).
 
 **Parameters:**
@@ -1205,7 +1269,9 @@ fillroundrect(150, 10, 60, 40, 15, 0x29) -- Medium bright green fill, radius 15
 fillroundrect(10, 170, 80, 30, 0, 0x2B)   -- Aqua-green fill, radius 0
 ```
 
-### `drawtriangle(x1, y1, x2, y2, x3, y3, color)`
+### `drawtriangle`
+
+**Signature:** `drawtriangle(x1, y1, x2, y2, x3, y3, color)`
 Draws a triangle outline by connecting three vertices with lines.
 
 **Parameters:**
@@ -1241,7 +1307,9 @@ drawtriangle(128, 80, 148, 120, 108, 120, 0x20)   -- Top triangle
 drawtriangle(128, 160, 148, 120, 108, 120, 0x20)  -- Bottom triangle
 ```
 
-### `filltriangle(x1, y1, x2, y2, x3, y3, color)`
+### `filltriangle`
+
+**Signature:** `filltriangle(x1, y1, x2, y2, x3, y3, color)`
 Draws a filled triangle (solid color) by filling the interior area defined by three vertices.
 
 **Parameters:**
@@ -1290,7 +1358,9 @@ filltriangle(100, 50, 156, 50, 128, 100, 0x16)     -- Filled red / orange-red tr
 drawtriangle(100, 50, 156, 50, 128, 100, 0x20)    -- Bright white outline on top
 ```
 
-### `drawpolygon(x1, y1, x2, y2, ..., color)`
+### `drawpolygon`
+
+**Signature:** `drawpolygon(x1, y1, x2, y2, ..., color)`
 Draws a polygon outline by connecting multiple vertices with lines and automatically closing the shape.
 
 **Parameters:**
@@ -1347,7 +1417,9 @@ drawpolygon(50, 30, 80, 20, 100, 40, 90, 70, 60, 80, 40, 60, 0x16)  -- Red / ora
 drawpolygon(128, 50, 100, 80, 156, 80, 0x20)  -- Bright white triangle
 ```
 
-### `drawpolyline(x1, y1, x2, y2, ..., color)`
+### `drawpolyline`
+
+**Signature:** `drawpolyline(x1, y1, x2, y2, ..., color)`
 Draws an open polyline (connected line segments) by connecting multiple vertices with lines, but does NOT automatically close the shape.
 
 **Parameters:**
@@ -1399,7 +1471,9 @@ drawpolyline(100, 100, 150, 100, 150, 150, 100, 150, 0x16)  -- Red / orange-red 
 drawpolygon(100, 100, 150, 100, 150, 150, 100, 150, 0x39)   -- Yellow-green closed square (complete)
 ```
 
-### `fillpolygon(x1, y1, x2, y2, ..., color)`
+### `fillpolygon`
+
+**Signature:** `fillpolygon(x1, y1, x2, y2, ..., color)`
 Draws a filled polygon (solid color) by filling the interior area defined by multiple vertices.
 
 **Parameters:**
@@ -1458,7 +1532,6 @@ fillpolygon(50, 30, 80, 20, 100, 40, 90, 70, 60, 80, 40, 60, 0x16)  -- Red / ora
 
 -- Draw a filled triangle using fillpolygon (filltriangle is more efficient for this)
 fillpolygon(128, 50, 100, 80, 156, 80, 0x20)  -- Bright white filled triangle
-
 -- Combine outline and filled for effect
 fillpolygon(128, 60, 148, 90, 128, 120, 108, 90, 0x16)  -- Red / orange-red filled pentagon
 drawpolygon(128, 60, 148, 90, 128, 120, 108, 90, 0x20)  -- Bright white outline on top
