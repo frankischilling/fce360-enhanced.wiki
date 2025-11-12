@@ -6,7 +6,7 @@ Complete reference for all memory reading and writing functions available in the
 
 Functions for reading from NES memory. Use these to monitor game state, create HUD overlays, or analyze game data.
 
-<a id="readbyte"></a>`r`n### `readbyte`
+### `readbyte`
 
 **Signature:** `readbyte(address)`
 Reads a single byte (8-bit value) from the NES memory address space.
@@ -83,7 +83,7 @@ end
 drawtext(barX, barY + 10, string.format("HP: %d/%d", health, maxHealth), 0x20)
 ```
 
-<a id="readword"></a>`r`n### `readword`
+### `readword`
 
 **Signature:** `readword(address)`
 Reads a 16-bit value (word) from consecutive memory addresses in little-endian format.
@@ -135,7 +135,7 @@ local hexValue = readword(0x0600)
 drawtext(4, 28, string.format("0x0600 = 0x%04X (%d)", hexValue, hexValue), 0x37)
 ```
 
-<a id="readbytes"></a>`r`n### `readbytes`
+### `readbytes`
 
 **Signature:** `readbytes(address, count)`
 Reads multiple consecutive bytes from memory and returns them as a Lua table.
@@ -205,7 +205,7 @@ for i = 1, #searchArea do
 end
 ```
 
-<a id="readram"></a>`r`n### `readram`
+### `readram`
 
 **Signature:** `readram(startAddr, count)`
 Convenience function to read specifically from RAM (0x0000-0x1FFF). Returns the same format as `readbytes()` but with RAM-specific validation to ensure you're only reading from the RAM region.
@@ -269,7 +269,7 @@ local fullRam = readram(0x0000, 0x2000)  -- Reads all 8192 bytes of RAM
 - Use `readbytes()` when you need to **read from any memory region** (RAM, PPU, APU, ROM, etc.) across the full address space (0x0000-0xFFFF)
 - Both functions return the same format (1-indexed Lua table), so they're functionally equivalent for RAM addresses, but `readram()` provides additional validation
 
-<a id="getmemorytype"></a>`r`n### `getmemorytype`
+### `getmemorytype`
 
 **Signature:** `getmemorytype(address)`
 Returns the type of memory at a given address. Useful for validating addresses and understanding the NES memory layout.
@@ -357,7 +357,7 @@ else
 end
 ```
 
-<a id="ismemorywritable"></a>`r`n### `ismemorywritable`
+### `ismemorywritable`
 
 **Signature:** `ismemorywritable(address)`
 Checks if a memory address is writable. Returns `true` if the address can be written to, `false` otherwise.
@@ -464,7 +464,7 @@ else
 end
 ```
 
-<a id="scanbyte"></a>`r`n### `scanbyte`
+### `scanbyte`
 
 **Signature:** `scanbyte(value, startAddr, endAddr)`
 Searches for a specific byte value within an address range and returns all matching addresses.
@@ -494,7 +494,7 @@ end
 local flags = scanbyte(1, 0x0000, 0xFFFF)
 ```
 
-<a id="scanword"></a>`r`n### `scanword`
+### `scanword`
 
 **Signature:** `scanword(value, startAddr, endAddr)`
 Searches for a specific 16-bit value (little-endian) within an address range and returns all matching addresses.
@@ -526,7 +526,7 @@ local timerHits = scanword(600, 0x0000, 0xFFFF)
 print("timer matches:", #timerHits)
 ```
 
-<a id="scanbytes"></a>`r`n### `scanbytes`
+### `scanbytes`
 
 **Signature:** `scanbytes(pattern, startAddr, endAddr)`
 Searches for a sequence of byte values within an address range and returns all starting addresses where the pattern matches.
@@ -571,7 +571,7 @@ local structPattern = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07}
 local found = scanbytes(structPattern, 0x0000, 0xFFFF)
 ```
 
-<a id="findpattern"></a>`r`n### `findpattern`
+### `findpattern`
 
 **Signature:** `findpattern(pattern, startAddr, endAddr, [mask])`
 Searches for a byte pattern with optional wildcard support within an address range and returns all starting addresses where the pattern matches.
@@ -624,7 +624,7 @@ local codeHits = findpattern(codePattern, 0x8000, 0xFFFF, codeMask)
 print("Found", #codeHits, "JSR/RTS patterns")
 ```
 
-<a id="scanchanged"></a>`r`n### `scanchanged`
+### `scanchanged`
 
 **Signature:** `scanchanged(oldSnapshot, newSnapshot, startAddr)`
 Compares two memory snapshots (created with `readbytes()` or `backupbytes()`) and returns a table of addresses where values changed, along with their new values.
@@ -686,7 +686,7 @@ for addr, newValue in pairs(diff) do
 end
 ```
 
-<a id="watchbyte"></a>`r`n### `watchbyte`
+### `watchbyte`
 
 **Signature:** `watchbyte(address)`
 Sets up a watchpoint for a memory address. When the watched address changes, the `onwatch()` callback function (if defined) will be called automatically.
@@ -779,7 +779,7 @@ function script()
 end
 ```
 
-<a id="unwatchbyte"></a>`r`n### `unwatchbyte`
+### `unwatchbyte`
 
 **Signature:** `unwatchbyte(address)`
 Removes a watchpoint from a memory address. The address will no longer be monitored for changes.
@@ -819,7 +819,7 @@ function script()
 end
 ```
 
-<a id="getmemorysnapshot"></a>`r`n### `getmemorysnapshot`
+### `getmemorysnapshot`
 
 **Signature:** `getmemorysnapshot(startAddr, endAddr)`
 Creates a complete snapshot of a memory region and returns it as an address-indexed table. Each address in the range is stored as a key with its byte value.
@@ -939,7 +939,7 @@ Functions for writing to NES memory. Use these to modify game state, create chea
 
 ### Bit Operations
 
-<a id="setbit"></a>`r`n### `setbit`
+### `setbit`
 
 **Signature:** `setbit(address, bit)`
 Sets a specific bit (0â€“7) in the byte at `address`.
@@ -963,7 +963,7 @@ setbit(0x0200, 3)
 setbit(0x0756, 2)
 ```
 
-<a id="clearbit"></a>`r`n### `clearbit`
+### `clearbit`
 
 **Signature:** `clearbit(address, bit)`
 Clears a specific bit (0â€“7) in the byte at `address`.
@@ -987,7 +987,7 @@ clearbit(0x0200, 3)
 clearbit(0x0756, 2)
 ```
 
-<a id="togglebit"></a>`r`n### `togglebit`
+### `togglebit`
 
 **Signature:** `togglebit(address, bit)`
 Toggles a specific bit (0â€“7) in the byte at `address`.
@@ -1011,7 +1011,7 @@ togglebit(0x0200, 3)
 togglebit(0x0756, 2)
 ```
 
-<a id="testbit"></a>`r`n### `testbit`
+### `testbit`
 
 **Signature:** `testbit(address, bit)`
 Tests whether a specific bit (0â€“7) is set in the byte at `address`.
@@ -1043,7 +1043,7 @@ drawtext(4, 4, on and "Flag: ON" or "Flag: OFF", 0x39)
 
 ### Byte and Word Writing
 
-<a id="writebyte"></a>`r`n### `writebyte`
+### `writebyte`
 
 **Signature:** `writebyte(address, value)`
 Writes a single byte (8-bit value) to the specified memory address.
@@ -1093,7 +1093,7 @@ function script()
 end
 ```
 
-<a id="writeword"></a>`r`n### `writeword`
+### `writeword`
 
 **Signature:** `writeword(address, value)`
 Writes a 16-bit value (word) to consecutive memory addresses in little-endian format (low byte first, high byte second).
@@ -1146,7 +1146,7 @@ writeword(0x0400, 600)  -- Set timer to 600 (10 minutes * 60 seconds)
 writeword(0x0500, 1234)  -- Set X position to 1234
 ```
 
-<a id="writebytes"></a>`r`n### `writebytes`
+### `writebytes`
 
 **Signature:** `writebytes(address, value1, value2, ...)`
 Writes multiple consecutive bytes to memory starting at the specified address.
@@ -1201,7 +1201,7 @@ writebytes(0x0200, 0, 0, 0, 0, 0, 0, 0, 0)  -- Clear 8 bytes
 writebytes(0x0300, 0x48, 0x45, 0x4C, 0x4C, 0x4F)  -- "HELLO" in ASCII
 ```
 
-<a id="writeprg"></a>`r`n### `writeprg`
+### `writeprg`
 
 **Signature:** `writeprg(address, value)`
 Attempts to write a byte value to program ROM (0x8000-0xFFFF). Note that most ROM is read-only, but some mappers support ROM writes for mapper-specific operations.
@@ -1262,7 +1262,7 @@ end
 
 ### Memory Region Operations
 
-<a id="fillbytes"></a>`r`n### `fillbytes`
+### `fillbytes`
 
 **Signature:** `fillbytes(address, count, value)`
 Fills a memory region with a specific byte value. More efficient than looping `writebyte()` when you need to set multiple bytes to the same value.
@@ -1309,7 +1309,7 @@ fillbytes(0x0400, 16, 0xAA)  -- Fill 16 bytes with 0xAA
 fillbytes(0x0500, 32, 0)  -- Clear 32-byte array
 ```
 
-<a id="copybytes"></a>`r`n### `copybytes`
+### `copybytes`
 
 **Signature:** `copybytes(sourceAddr, destAddr, count)`
 Copies memory from one location to another. Handles overlapping regions correctly to prevent data corruption.
@@ -1369,7 +1369,7 @@ copybytes(0x0700, 0x0800, 16)  -- Copy 16-byte structure to new location
 copybytes(0x0200, 0x0300, 8)  -- Move 8 bytes from 0x0200 to 0x0300
 ```
 
-<a id="comparebytes"></a>`r`n### `comparebytes`
+### `comparebytes`
 
 **Signature:** `comparebytes(addr1, addr2, count)`
 Compares two memory regions byte-by-byte to determine if they are identical. Useful for verifying backups, detecting memory changes, and validating data integrity.
@@ -1442,7 +1442,7 @@ end
 
 ### Backup and Restore
 
-<a id="backupbytes"></a>`r`n### `backupbytes`
+### `backupbytes`
 
 **Signature:** `backupbytes(address, count)`
 Creates a backup of a memory region by reading bytes and returning them as a Lua table. The backup table can be stored and later used with `restorebytes()` or manually restored using `writebytes()`.
@@ -1510,7 +1510,7 @@ writebytes(0x07DE, savedScore[1], savedScore[2], savedScore[3])
 - Use `readbytes()` when you need to **read memory for analysis or display** (general purpose reading)
 - Both functions return the same format (1-indexed Lua table), so they're functionally equivalent but serve different semantic purposes
 
-<a id="restorebytes"></a>`r`n### `restorebytes`
+### `restorebytes`
 
 **Signature:** `restorebytes(address, data)`
 Restores a memory region from a backup table created by `backupbytes()`. This is the companion function to `backupbytes()` and provides a convenient way to restore saved memory state.
