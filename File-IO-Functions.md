@@ -4,7 +4,9 @@ The File I/O Functions provide comprehensive file and directory management capab
 
 ## File Reading and Writing Functions
 
-### `readfile(filename)`
+### `readfile`
+
+**Signature:** `readfile(filename)`
 Reads an entire file as a string. This function reads files from the game directory and common alternative locations, making it useful for reading configuration files, data files, and text files.
 
 **Parameters:**
@@ -135,7 +137,9 @@ if fileContent then
 end
 ```
 
-### `writefile(filename, data)`
+### `writefile`
+
+**Signature:** `writefile(filename, data)`
 Writes a string to a file. This function writes files to writable locations, automatically creating parent directories as needed. Uses Win32 API for better compatibility with Xbox 360 paths like `hdd1:`.
 
 **Parameters:**
@@ -293,7 +297,9 @@ end
 
 ## File Information Functions
 
-### `fileexists(filename)`
+### `fileexists`
+
+**Signature:** `fileexists(filename)`
 Checks if a file exists. This function efficiently checks for file existence without opening the file, making it useful for conditional file operations and validation before reading or writing files.
 
 **Parameters:**
@@ -448,7 +454,9 @@ end
 
 ## Directory Listing Functions
 
-### `listfiles([path])`
+### `listfiles`
+
+**Signature:** `listfiles([path])`
 Lists files in a directory. This function returns a table of filenames found in the specified directory, making it useful for directory browsing, file discovery, and dynamic file operations.
 
 **Parameters:**
@@ -649,7 +657,9 @@ end
 print(string.format("Listed %d files, %d verified to exist", #files, #existingFiles))
 ```
 
-### `listdir([path])`
+### `listdir`
+
+**Signature:** `listdir([path])`
 Lists directories in a directory. This function returns a table of directory names found in the specified directory, making it useful for directory browsing, subdirectory discovery, and navigating directory structures.
 
 **Parameters:**
@@ -862,7 +872,9 @@ end
 
 ## Directory Management Functions
 
-### `mkdir(path)`
+### `mkdir`
+
+**Signature:** `mkdir(path)`
 Creates a directory. This function creates the specified directory and all parent directories as needed, making it useful for setting up directory structures for data storage.
 
 **Parameters:**
@@ -969,7 +981,9 @@ else
 end
 ```
 
-### `rmdir(path)`
+### `rmdir`
+
+**Signature:** `rmdir(path)`
 Deletes a directory. This function removes an empty directory from the filesystem.
 
 **Parameters:**
@@ -1090,7 +1104,9 @@ if mkdir(tempDir) then
 end
 ```
 
-### `rmfile(filename)`
+### `rmfile`
+
+**Signature:** `rmfile(filename)`
 Deletes a file. This function removes a file from the filesystem.
 
 **Parameters:**
