@@ -23,29 +23,33 @@ See [Setup](Setup) for detailed instructions.
 
 #### Drawing Functions
 - **[Drawing Functions](Drawing-Functions)** - Text, shapes, images, and graphics primitives
-  - Text rendering: `drawtext()`, `drawtextwh()`, `drawtextscaled()`, `drawtextrotated()`
-  - Shapes: `drawrect()`, `fillrect()`, `drawcircle()`, `fillcircle()`, `drawtriangle()`, etc.
-  - Images: `drawimage()`, `drawimageindexed()`, `drawtile()`, `drawchrtile()`
-  - Screen operations: `clearscreen()`, `fillscreen()`, `screenshot()`
-  - Drawing modes: `setdrawmode()`, `setclipregion()`, `setdrawcolor()`
+  - **Text rendering:** `drawtext()`, `drawtextwh()`, `drawtextscaled()`, `drawtextrotated()`, `gettextwidth()`, `gettextheight()`, `drawtextbox()`
+  - **Basic drawing:** `drawpixel()`, `drawline()`, `drawthickline()`
+  - **Rectangles:** `drawrect()`, `fillrect()`, `clearrect()`
+  - **Screen operations:** `clearscreen()`, `fillscreen()`, `screenshot()`
+  - **Images:** `drawimage()`, `drawimageindexed()`, `drawtile()`, `drawchrtile()`
+  - **Drawing state:** `setdrawmode()`, `setclipregion()`, `clearclipregion()`, `setdrawcolor()`
+  - **Shapes:** `drawcircle()`, `fillcircle()`, `drawellipse()`, `fillellipse()`, `drawarc()`, `fillarc()`, `drawroundrect()`, `fillroundrect()`, `drawtriangle()`, `filltriangle()`, `drawpolygon()`, `drawpolyline()`, `fillpolygon()`
 
 #### Memory Functions
 - **[Memory Reading Functions](Memory-Functions#memory-reading-functions)** - Read and scan memory
-  - `readbyte()`, `readword()`, `readbytes()`, `readram()`
-  - `scanbyte()`, `scanword()`, `scanbytes()`, `findpattern()`
-  - `watchbyte()`, `getmemorysnapshot()`, `getmemorytype()`, `ismemorywritable()`
+  - **Reading:** `readbyte()`, `readword()`, `readbytes()`, `readram()`
+  - **Memory info:** `getmemorytype()`, `ismemorywritable()`
+  - **Scanning:** `scanbyte()`, `scanword()`, `scanbytes()`, `findpattern()`, `scanchanged()`
+  - **Watchpoints:** `watchbyte()`, `unwatchbyte()`, `getmemorysnapshot()`
 - **[Memory Writing Functions](Memory-Functions#memory-writing-functions)** - Modify memory
-  - `writebyte()`, `writeword()`, `writebytes()`, `writeprg()`
-  - `fillbytes()`, `copybytes()`, `comparebytes()`
-  - `backupbytes()`, `restorebytes()`
-  - Bit operations: `setbit()`, `clearbit()`, `togglebit()`, `testbit()`
+  - **Writing:** `writebyte()`, `writeword()`, `writebytes()`, `writeprg()`
+  - **Bulk operations:** `fillbytes()`, `copybytes()`, `comparebytes()`
+  - **Backup/restore:** `backupbytes()`, `restorebytes()`
+  - **Bit operations:** `setbit()`, `clearbit()`, `togglebit()`, `testbit()`
 
 #### Audio Functions
 - **[Audio Functions](Audio-Functions)** - Audio analysis and processing
-  - Channel-specific: `getaudiochannel()`, `getaudiochannelsample()`, `getaudiochannelfft()`
-  - Mixed audio: `getaudiosample()`, `getaudiobuffer()`, `getaudiofft()`
-  - Filtering: `setaudiofilter()`, `getaudiofilter()`, `getaudiofiltered()`
-  - Format conversion: `audiosampletofloat()`, `floattosample()`, `monotostereo()`, etc.
+  - **Status:** `getaudioenabled()`
+  - **Mixed audio:** `getaudiosample()`, `getaudiobuffer()`, `getaudiosampleleft()`, `getaudiosampleright()`, `getaudiofft()`
+  - **Channel-specific:** `getaudiochannel()`, `getaudiochannelsample()`, `getaudiochannelfft()`
+  - **Filtering:** `setaudiofilter()`, `getaudiofilter()`, `getaudiofiltered()`
+  - **Format conversion:** `audiosampletofloat()`, `floattosample()`, `audiosampletouint8()`, `uint8tosample()`, `normalizeaudiosample()`, `monotostereo()`, `stereotomono()`
 
 #### File I/O Functions
 - **[File I/O Functions](File-IO-Functions)** - File and directory management
@@ -56,10 +60,11 @@ See [Setup](Setup) for detailed instructions.
 
 #### Input Functions
 - **[Input Functions](Input-Functions)** - Controller input and manipulation
-  - Reading: `getjoypad()`, `isbuttonpressed()`, `isxboxbuttonpressed()`
-  - Writing: `setjoypad()`, `clearjoypad()`, `pressbutton()`, `releasebutton()`
-  - Utilities: `getbuttonname()`, `getbuttonmask()`, `gethardwarejoypad()`
-- **[Input Recording Functions](Input-Recording-Functions)** - Capture and replay controller input (`startinputrecording()`, `stopinputrecording()`, `playinputrecording()`)
+  - **Reading:** `getjoypad()`, `isbuttonpressed()`, `isxboxbuttonpressed()`, `gethardwarejoypad()`
+  - **Writing:** `setjoypad()`, `clearjoypad()`, `pressbutton()`, `releasebutton()`
+  - **Utilities:** `getbuttonname()`, `getbuttonmask()`
+- **[Input Recording Functions](Input-Recording-Functions)** - Capture and replay controller input
+  - `startinputrecording()`, `stopinputrecording()`, `playinputrecording()`
   - Recording utilities integrate with `gethardwarejoypad()` for toggles and `setjoypad()` for scripted overrides
 
 #### State Management Functions
@@ -69,11 +74,10 @@ See [Setup](Setup) for detailed instructions.
 
 #### Monitoring Functions
 - **[Monitoring Functions](Monitoring-Functions)** - Performance and timing
-  - FPS: `getfps()`
-  - Frame info: `getframecount()`, `getframecycles()`, `getelapsedtime()`, `getelapsedframes()`
-  - Timing: `gettime()`, `gettimedelta()`, `sleepframes()`
-  - Screen info: `getscreenwidth()`, `getscreenheight()`, `getscreensize()`
-  - Audio status: `getaudioenabled()`
+  - **FPS:** `getfps()`
+  - **Frame info:** `getframecount()`, `getelapsedframes()`, `getframecycles()`, `getelapsedtime()`
+  - **Timing:** `gettime()`, `gettimedelta()`, `sleepframes()`
+  - **Screen info:** `getscreenwidth()`, `getscreenheight()`, `getscreensize()`
 
 #### ROM Information Functions
 - **[ROM Information Functions](ROM-Info-Functions)** - Game and cartridge information
