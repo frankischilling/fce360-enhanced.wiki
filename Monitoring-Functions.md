@@ -4,7 +4,9 @@ The Monitoring Functions provide access to performance metrics, timing informati
 
 ## Performance and Timing Functions
 
-### `getfps()`
+### `getfps`
+
+**Signature:** `getfps()`
 Returns the current frame rate as a floating-point number. The FPS is recalculated every second.
 
 **Parameters:** None
@@ -49,7 +51,9 @@ function gui()
 end
 ```
 
-### `getframecount()`
+### `getframecount`
+
+**Signature:** `getframecount()`
 Gets the total frame count since the game started. Returns the number of frames that have been emulated since the ROM was loaded. Useful for timing, frame-accurate scripts, and tracking game progress.
 
 **Parameters:** None
@@ -115,7 +119,9 @@ function gui()
 end
 ```
 
-### `getelapsedframes()`
+### `getelapsedframes`
+
+**Signature:** `getelapsedframes()`
 Gets elapsed frames since game start. Returns the total number of frames that have elapsed since the ROM was loaded. This function is functionally identical to `getframecount()` but provides a name that pairs with `getelapsedtime()` for consistency.
 
 **Parameters:** None
@@ -175,7 +181,9 @@ function gui()
 end
 ```
 
-### `getframecycles()`
+### `getframecycles`
+
+**Signature:** `getframecycles()`
 Gets the number of CPU cycles executed in the current frame. Returns the cycle count for the most recently completed frame. Useful for cycle-accurate timing, performance analysis, and understanding CPU load per frame.
 
 **Parameters:** None
@@ -222,7 +230,9 @@ function gui()
 end
 ```
 
-### `getelapsedtime()`
+### `getelapsedtime`
+
+**Signature:** `getelapsedtime()`
 Gets the elapsed time since the game started in seconds. Returns a floating-point number representing the total time that has passed since the ROM was loaded. Useful for timers, elapsed time displays, and time-based script logic.
 
 **Parameters:** None
@@ -269,7 +279,9 @@ function gui()
 end
 ```
 
-### `sleepframes(frames)`
+### `sleepframes`
+
+**Signature:** `sleepframes(frames)`
 Delays script execution for N frames by pausing emulation. The game will freeze during the sleep period, and script callbacks (`beforeframe()`, `gui()`, `script()`) will be skipped until the sleep duration completes. Useful for frame-accurate delays and timing control.
 
 **Parameters:**
@@ -305,7 +317,9 @@ function gui()
 end
 ```
 
-### `gettime()`
+### `gettime`
+
+**Signature:** `gettime()`
 Gets the current system time in milliseconds since system boot. Returns an integer representing the number of milliseconds that have elapsed since the system started. Useful for time-based logic, timestamps, and relative time measurements.
 
 **Parameters:** None
@@ -355,7 +369,9 @@ function gui()
 end
 ```
 
-### `gettimedelta()`
+### `gettimedelta`
+
+**Signature:** `gettimedelta()`
 Gets the time since the last frame in seconds. Returns a floating-point number representing the elapsed time between the current frame and the previous frame. Essential for delta time calculations, physics simulations, and frame-independent movement.
 
 **Parameters:** None
@@ -409,7 +425,9 @@ end
 
 ## Screen Dimension Functions
 
-### `getscreenwidth()`
+### `getscreenwidth`
+
+**Signature:** `getscreenwidth()`
 Gets the screen width in pixels. Returns an integer representing the width of the NES screen. Useful for dynamic positioning, centering calculations, and screen-relative layouts.
 
 **Parameters:** None
@@ -437,7 +455,9 @@ function gui()
 end
 ```
 
-### `getscreenheight()`
+### `getscreenheight`
+
+**Signature:** `getscreenheight()`
 Gets the screen height in pixels. Returns an integer representing the height of the NES screen. Useful for dynamic positioning, vertical centering, and screen-relative layouts.
 
 **Parameters:** None
@@ -471,7 +491,9 @@ function gui()
 end
 ```
 
-### `getscreensize()`
+### `getscreensize`
+
+**Signature:** `getscreensize()`
 Gets screen dimensions as a table. Returns a Lua table containing both width and height values. Useful for getting both screen dimensions in a single call and for screen size queries.
 
 **Parameters:** None
