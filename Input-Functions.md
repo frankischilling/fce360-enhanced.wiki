@@ -4,7 +4,9 @@ The Input Functions provide comprehensive controller input management capabiliti
 
 ## Input Reading Functions
 
-### `getjoypad(player)`
+### `getjoypad`
+
+**Signature:** `getjoypad(player)`
 Gets the current controller state for a specified player as a raw button bitmask.
 
 **Parameters:**
@@ -96,7 +98,9 @@ function gui()
 end
 ```
 
-### `isbuttonpressed(player, button)`
+### `isbuttonpressed`
+
+**Signature:** `isbuttonpressed(player, button)`
 Checks if a specific button is pressed for a specified player.
 
 **Parameters:**
@@ -155,7 +159,9 @@ function gui()
 end
 ```
 
-### `isxboxbuttonpressed(player, button)`
+### `isxboxbuttonpressed`
+
+**Signature:** `isxboxbuttonpressed(player, button)`
 Checks if a specific Xbox 360 controller button is currently pressed.
 
 **Parameters:**
@@ -332,7 +338,9 @@ end
 
 ## Button Conversion Functions
 
-### `getbuttonname(buttonMask)`
+### `getbuttonname`
+
+**Signature:** `getbuttonname(buttonMask)`
 Converts a button bitmask to a comma-separated string of button names.
 
 **Parameters:**
@@ -404,7 +412,9 @@ print(getbuttonname(0xF0))  -- "UP, DOWN, LEFT, RIGHT"
 print(getbuttonname(0x00))  -- "" (empty string)
 ```
 
-### `getbuttonmask(buttonName)`
+### `getbuttonmask`
+
+**Signature:** `getbuttonmask(buttonName)`
 Converts a button name to its corresponding bitmask value.
 
 **Parameters:**
@@ -481,7 +491,9 @@ end
 
 ## Hardware Input Functions
 
-### `gethardwarejoypad(player)`
+### `gethardwarejoypad`
+
+**Signature:** `gethardwarejoypad(player)`
 Gets the raw hardware controller state for a specified player **before** any Lua override is applied. This is useful for detecting real controller input even when `setjoypad()` is active.
 
 **Parameters:**
@@ -557,7 +569,9 @@ end
 
 ## Input Override Functions
 
-### `setjoypad(player, buttons)`
+### `setjoypad`
+
+**Signature:** `setjoypad(player, buttons)`
 Sets the controller state for a specified player, overriding hardware input. This allows Lua scripts to control the game programmatically, enabling TAS (Tool-Assisted Speedrun) tools and automated input.
 
 **Parameters:**
@@ -662,7 +676,9 @@ function beforeframe()
 end
 ```
 
-### `clearjoypad(player)`
+### `clearjoypad`
+
+**Signature:** `clearjoypad(player)`
 Clears the Lua override for a specified player, allowing hardware input to take control again.
 
 **Parameters:**
@@ -732,7 +748,9 @@ function beforeframe()
 end
 ```
 
-### `pressbutton(player, button)`
+### `pressbutton`
+
+**Signature:** `pressbutton(player, button)`
 Simulates pressing a button for **one frame only**. The button is automatically released on the next frame. This is useful for single-frame inputs like menu navigation or precise timing requirements.
 
 **Parameters:**
@@ -842,7 +860,9 @@ function beforeframe()
 end
 ```
 
-### `releasebutton(player, button)`
+### `releasebutton`
+
+**Signature:** `releasebutton(player, button)`
 Simulates releasing a button for **one frame only**. The button is automatically pressed again on the next frame (if it was being held). This is useful for creating brief button releases while maintaining a held state, or for precise timing requirements.
 
 **Parameters:**
