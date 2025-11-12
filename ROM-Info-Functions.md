@@ -4,7 +4,9 @@ The ROM Info Functions provide comprehensive information about the loaded game R
 
 ## ROM File Information Functions
 
-### `getromname()`
+### `getromname`
+
+**Signature:** `getromname()`
 Gets the current ROM filename (without path) as a string. Works for both NES and FDS games.
 
 **Parameters:** None
@@ -74,7 +76,9 @@ end
 
 ## ROM Size Functions
 
-### `getromsize()`
+### `getromsize`
+
+**Signature:** `getromsize()`
 Gets the total ROM size in bytes (PRG-ROM + CHR-ROM combined). Useful for ROM validation, size checks, and ROM analysis.
 
 **Parameters:** None
@@ -169,7 +173,9 @@ function gui()
 end
 ```
 
-### `getprgsize()`
+### `getprgsize`
+
+**Signature:** `getprgsize()`
 Gets the PRG-ROM (Program ROM) size in bytes. Useful for ROM analysis, determining game complexity, and analyzing the program code size separately from graphics data.
 
 **Parameters:** None
@@ -277,7 +283,9 @@ function gui()
 end
 ```
 
-### `getchrsize()`
+### `getchrsize`
+
+**Signature:** `getchrsize()`
 Gets the CHR-ROM (Character/Graphics ROM) size in bytes. Useful for ROM analysis, determining graphics complexity, and analyzing the graphics data size separately from program code.
 
 **Parameters:** None
@@ -384,7 +392,9 @@ end
 
 ## ROM Feature Functions
 
-### `hasbattery()`
+### `hasbattery`
+
+**Signature:** `hasbattery()`
 Checks if the ROM has battery-backed save RAM. Useful for save state detection and determining if a game supports persistent saves.
 
 **Parameters:** None
@@ -479,7 +489,9 @@ end
 
 ## Emulation State Functions
 
-### `isframeadvancing()`
+### `isframeadvancing`
+
+**Signature:** `isframeadvancing()`
 Checks if emulation is advancing frames. Returns `false` if paused. Useful for detecting pause state and adjusting script behavior accordingly.
 
 **Parameters:** None
@@ -553,7 +565,9 @@ function gui()
 end
 ```
 
-### `isrewinding()`
+### `isrewinding`
+
+**Signature:** `isrewinding()`
 Checks if the emulator is currently rewinding. Returns `true` if rewinding is active, `false` otherwise. Useful for disabling scripts during rewind and adjusting script behavior when game state is being restored from saved states.
 
 **Parameters:** None
@@ -651,7 +665,9 @@ function gui()
 end
 ```
 
-### `isfastforwarding()`
+### `isfastforwarding`
+
+**Signature:** `isfastforwarding()`
 Checks if the emulator is currently fast-forwarding. Returns `true` if fast-forward is active, `false` otherwise. Useful for adjusting script behavior during fast-forward, such as disabling expensive operations or skipping updates.
 
 **Parameters:** None
@@ -751,7 +767,9 @@ end
 
 ## Mapper Information Functions
 
-### `getmapper()`
+### `getmapper`
+
+**Signature:** `getmapper()`
 Gets the NES mapper number (0-255). Useful for mapper-specific scripts, compatibility checks, and determining which mapper chip a ROM uses.
 
 **Parameters:** None
@@ -853,7 +871,9 @@ function gui()
 end
 ```
 
-### `getmapperstring()`
+### `getmapperstring`
+
+**Signature:** `getmapperstring()`
 Gets the mapper name as a string (e.g., "NROM", "MMC1", "MMC3"). Useful for displaying mapper information in a human-readable format.
 
 **Parameters:** None
@@ -938,7 +958,9 @@ end
 
 ## Game Genie Code Functions
 
-### `getgamegeniecode(address, value, compare)`
+### `getgamegeniecode`
+
+**Signature:** `getgamegeniecode(address, value, compare)`
 Generates a Game Genie code string from an address, value, and optional compare value. Game Genie codes are 6-character (or 8-character with compare) codes used to modify ROM reads at specific addresses, similar to cheat codes.
 
 **Parameters:**
@@ -1067,7 +1089,9 @@ function gui()
 end
 ```
 
-### `decodegamegenie(code)`
+### `decodegamegenie`
+
+**Signature:** `decodegamegenie(code)`
 Decodes a Game Genie code string back into its address, value, and optional compare value. This is the inverse operation of `getgamegeniecode()`, allowing you to parse Game Genie codes and extract their components.
 
 **Parameters:**
