@@ -4,7 +4,9 @@ The State Management Functions allow you to save and load game states programmat
 
 ## Functions
 
-### `savestate(slot)`
+### `savestate`
+
+**Signature:** `savestate(slot)`
 Saves the current game state to a specified slot.
 
 **Parameters:**
@@ -86,7 +88,9 @@ if not success then
 end
 ```
 
-### `loadstate(slot)`
+### `loadstate`
+
+**Signature:** `loadstate(slot)`
 Loads a game state from a specified slot.
 
 **Parameters:**
@@ -207,7 +211,9 @@ if not success then
 end
 ```
 
-### `hasstate(slot)`
+### `hasstate`
+
+**Signature:** `hasstate(slot)`
 Checks if a save state exists in the specified slot.
 
 **Parameters:**
@@ -285,7 +291,9 @@ function gui()
 end
 ```
 
-### `savestatefile(filename)`
+### `savestatefile`
+
+**Signature:** `savestatefile(filename)`
 Saves the current game state to a custom filename.
 
 **Parameters:**
@@ -367,7 +375,9 @@ if not success then
 end
 ```
 
-### `loadstatefile(filename)`
+### `loadstatefile`
+
+**Signature:** `loadstatefile(filename)`
 Loads a game state from a custom filename.
 
 **Parameters:**
