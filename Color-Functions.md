@@ -4,7 +4,9 @@ The Color Functions provide comprehensive color manipulation capabilities for wo
 
 ## Color Information Functions
 
-### `getcolorrgb(paletteIndex)`
+### `getcolorrgb`
+
+**Signature:** `getcolorrgb(paletteIndex)`
 Gets RGB values for a palette color. Returns the red, green, and blue components of a palette color as a table. Useful for color conversion, color analysis, and working with palette colors in RGB format.
 
 **Parameters:**
@@ -109,7 +111,9 @@ function gui()
 end
 ```
 
-### `getnescolor(index)`
+### `getnescolor`
+
+**Signature:** `getnescolor(index)`
 Gets NES color value as a packed RGB integer. Returns the red, green, and blue components of a palette color as a single packed integer in 0xRRGGBB format. Useful for color lookup when you need a single integer value instead of a table.
 
 **Parameters:**
@@ -245,7 +249,9 @@ end
 
 ## Palette RAM Functions
 
-### `getpalettecolor(index)`
+### `getpalettecolor`
+
+**Signature:** `getpalettecolor(index)`
 Gets palette color index for a position in the NES palette RAM (PALRAM). Returns the actual color index (0-63) stored at the specified palette RAM location. Useful for reading the current palette configuration and understanding how games map colors.
 
 **Parameters:**
@@ -386,7 +392,9 @@ function gui()
 end
 ```
 
-### `setpalettecolor(index, color)`
+### `setpalettecolor`
+
+**Signature:** `setpalettecolor(index, color)`
 Sets palette color in the NES palette RAM (PALRAM). Writes a color index (0-63) to the specified palette RAM location. Useful for palette effects, color cycling, and dynamic color changes during gameplay.
 
 **Parameters:**
@@ -538,7 +546,9 @@ end
 
 ## Color Blending Functions
 
-### `blendcolors(color1, color2, ratio)`
+### `blendcolors`
+
+**Signature:** `blendcolors(color1, color2, ratio)`
 Blends two palette colors and returns the closest matching palette color index. Performs RGB interpolation between the two input colors based on the specified ratio, then finds the nearest matching color from the NES 64-color palette. Useful for creating color gradients, smooth color transitions, and color mixing effects.
 
 **Parameters:**
