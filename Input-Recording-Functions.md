@@ -10,7 +10,10 @@ The input recording helpers let Lua scripts capture controller activity frame-by
 
 ---
 
-## `startinputrecording()`
+### `startinputrecording()`
+
+**Signature:** `startinputrecording()`
+
 Start a new recording session for all four controller ports.
 
 - **Parameters:** none
@@ -48,7 +51,10 @@ end
 
 ---
 
-## `stopinputrecording()`
+### `stopinputrecording()`
+
+**Signature:** `stopinputrecording()`
+
 Stop capturing and return the recorded input.
 
 - **Parameters:** none
@@ -86,11 +92,14 @@ end
 
 ---
 
-## `playinputrecording(data)`
+### `playinputrecording(data)`
+
+**Signature:** `playinputrecording(data)`
+
 Replay a recording created by `stopinputrecording()`.
 
 - **Parameters:**
-  - `data` â€” table with keys `player0` â€¦ `player3`; each value is an array of button masks.
+  - `data` â€" table with keys `player0` â€¦ `player3`; each value is an array of button masks.
 - **Returns:** nothing
 - **Behaviour:**
   - Playback overrides *all* other input sources (hardware pads, `setjoypad()`, `pressbutton()`, etc.) until the recording finishes.
@@ -143,7 +152,10 @@ playinputrecording(recording)
 
 ---
 
-## `saveinputrecording(path)`
+### `saveinputrecording(path)`
+
+**Signature:** `saveinputrecording(path)`
+
 Saves the current input recording to a file on disk.
 
 - **Parameters:**
@@ -208,7 +220,10 @@ end
 
 ---
 
-## `loadinputrecording(path)`
+### `loadinputrecording(path)`
+
+**Signature:** `loadinputrecording(path)`
+
 Loads an input recording from a file and automatically starts playback.
 
 - **Parameters:**
