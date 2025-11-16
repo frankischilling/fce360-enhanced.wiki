@@ -69,7 +69,7 @@ See [Setup](Setup) for detailed instructions.
   - **Callbacks:** [`onbuttonpress()`](Input-Functions#onbuttonpress), [`onbuttonrelease()`](Input-Functions#onbuttonrelease)
   - **Utilities:** [`getbuttonname()`](Input-Functions#getbuttonname), [`getbuttonmask()`](Input-Functions#getbuttonmask)
 - **[Input Recording Functions](Input-Recording-Functions)** - Capture and replay controller input
-  - [`startinputrecording()`](Input-Recording-Functions#startinputrecording), [`stopinputrecording()`](Input-Recording-Functions#stopinputrecording), [`playinputrecording()`](Input-Recording-Functions#playinputrecording), [`saveinputrecording()`](Input-Recording-Functions#saveinputrecording), [`loadinputrecording()`](Input-Recording-Functions#loadinputrecording)
+  - [`startinputrecording()`](Input-Recording-Functions#startinputrecording), [`stopinputrecording()`](Input-Recording-Functions#stopinputrecording), [`playinputrecording(data)`](Input-Recording-Functions#playinputrecordingdata), [`saveinputrecording(path)`](Input-Recording-Functions#saveinputrecordingpath), [`loadinputrecording(path)`](Input-Recording-Functions#loadinputrecordingpath)
   - Recording utilities integrate with [`gethardwarejoypad()`](Input-Functions#gethardwarejoypad) for toggles and [`setjoypad()`](Input-Functions#setjoypad) for scripted overrides
 
 #### State Management Functions
