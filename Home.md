@@ -99,8 +99,8 @@ See [Setup](Setup) for detailed instructions.
 
 #### Utility Functions
 - **[Utility Functions](Utility-Functions)** - Debugging and console output
-  - **Console output:** [`print()`](Utility-Functions#print), [`log()`](Utility-Functions#log)
-  - **Console settings:** [`setconsolespacing()`](Utility-Functions#setconsolespacing)
+  - **Console output:** [`print(...)`](Utility-Functions#print), [`log(...)`](Utility-Functions#log)
+  - **Console settings:** [`setconsolespacing(pixels)`](Utility-Functions#setconsolespacingpixels)
 
 ### Callbacks and Scripting
 - **[Callbacks](Callbacks)** - Required and optional callback functions
