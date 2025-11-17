@@ -38,17 +38,17 @@
 
 Control how often your `script()` callback runs. The overlay still composites at 60 Hz; this only changes the `script()` cadence.
 
-### `setscriptinterval(ms)`
+<a id="setscriptinterval"></a>`r`n### `setscriptinterval(ms)`
 Sets the callback interval for `script()`.
 
 **Parameters:**
-- `ms` (integer): Interval in milliseconds. Clamped to 16–1000 ms.
+- `ms` (integer): Interval in milliseconds. Clamped to 16â€“1000 ms.
 
 **Returns:** Nothing
 
 **Notes:**
 - Default is 33 ms (~30 Hz).
-- Heavier scripts can set a slower interval (e.g., 100–250 ms). Lighter scripts can use 16 ms.
+- Heavier scripts can set a slower interval (e.g., 100â€“250 ms). Lighter scripts can use 16 ms.
 - The interval resets to 33 ms when Lua is (re)initialized.
 
 **Example:**
@@ -60,7 +60,7 @@ setscriptinterval(100)
 setscriptinterval(33)
 ```
 
-### `getscriptinterval()`
+<a id="getscriptinterval"></a>`r`n### `getscriptinterval()`
 Returns the current `script()` interval in milliseconds.
 
 **Returns:**
@@ -132,6 +132,6 @@ Scripts are automatically searched in these locations (in order):
 
 ## See Also
 
-- [Setup](Setup) - How to set up Lua scripting
-- [Troubleshooting](Troubleshooting) - Common issues and solutions
-- [Home](Home) - Overview of all API functions
+- **[Setup](Setup)** - How to set up Lua scripting
+- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+- **[Home](Home)** - Return to the main wiki page
