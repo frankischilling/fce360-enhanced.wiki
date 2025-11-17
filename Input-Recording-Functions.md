@@ -770,6 +770,8 @@ end
 ---
 
 ## See Also
+
 - **[Input Functions](Input-Functions)** - Inspect or override controller states (`getjoypad()`, `setjoypad()`, `pressbutton()`, etc.).
 - **[State Management Functions](State-Management-Functions)** - Save states allow you to combine recordings with quick resets for testing.
 - **[File I/O Functions](File-IO-Functions)** - Additional file operations (`readfile()`, `writefile()`) for custom serialization if needed.
+- **[Home](Home)** - Return to the main wiki page
