@@ -1,155 +1,147 @@
-# Utility Functions
+# Troubleshooting
 
-Utility functions for debugging, logging, and console output.
+Common issues and solutions for Lua scripting in FCE360 Enhanced.
 
----
+## Script not loading
 
-### `print(...)`
+**Symptoms:** Script doesn't run, no output, no errors visible
 
-**Signature:** `print(...)`
+**Solutions:**
+- Verify the `lua\` folder exists in the same directory as `fceux.xex`
+- Check file extension is `.lua` (not `.txt` or `.lua.txt`)
+- Ensure script file is not empty
+- Check debug output for load errors (if available)
+- Verify script syntax is valid Lua 5.1
+- Make sure the script defines a `script()` or `gui()` function
 
-Outputs text to the Lua console.
+## Text not appearing
 
-- **Parameters:** Variable number of arguments (strings, numbers, etc.)
-- **Returns:** nothing
-- **Behaviour & Notes:**
-  - Outputs all arguments to the Lua console, separated by tabs
-  - Multiple arguments are automatically concatenated with tab characters
-  - Empty calls (`print()`) output a blank line
-  - Only string arguments are processed (non-string arguments are skipped)
-  - Output appears in the Lua console (press the console toggle key to view)
-  - Useful for debugging scripts, logging events, and displaying information
+**Symptoms:** Script loads but nothing is drawn on screen
 
-**Example: Basic Usage**
-```lua
-print("Hello, world!")
-print("Frame:", getframecount())
-print("FPS:", getfps())
-```
+**Solutions:**
+- Verify `script()` or `gui()` function is defined in your script
+- Check coordinates are within bounds (0-255, 0-239)
+- Try a simple test: `drawtext(4, 4, "TEST", 0x39)`
+- Ensure script loaded successfully (check debug output)
+- Verify color index is valid (0x00-0x3F)
+- Check that you're calling drawing functions from within `script()` / `gui()`, not from `beforeframe()`
 
-**Example: Multiple Arguments**
-```lua
-local x = 10
-local y = 20
-print("Position:", x, y)  -- Outputs: "Position:	10	20"
-```
+## Script errors
 
-**Example: Debugging**
-```lua
-function beforeframe()
-    local buttons = getjoypad(0)
-    if buttons ~= 0 then
-        print("Buttons pressed:", getbuttonname(buttons))
-    end
-end
-```
+**Symptoms:** Script crashes, error messages in console
 
-**Example: Status Logging**
-```lua
-function script()
-    local frame = getframecount()
-    if frame % 60 == 0 then  -- Log every second
-        print(string.format("Frame %d: FPS=%.1f", frame, getfps()))
-    end
-end
-```
+**Solutions:**
+- Check debug output for Lua error messages
+- Verify function names match exactly (`script`, `drawtext`, `getfps`, etc.)
+- Test with a minimal script first
+- Check for typos in function names or variable names
+- Verify all required parameters are provided
+- Check for nil values before using them
 
----
+## Performance issues
 
-### `log(...)`
+**Symptoms:** Emulation slows down, frame rate drops
 
-**Signature:** `log(...)`
+**Solutions:**
+- Keep `script()` / `gui()` functions simple - avoid heavy calculations
+- Don't call expensive string operations every frame
+- Use local variables for frequently accessed values
+- Cache expensive computations when possible
+- Avoid reading large amounts of memory every frame
+- Consider reducing update frequency for non-critical displays
 
-Alias for `print()`. Outputs text to the Lua console.
+## Input not working
 
-- **Parameters:** Variable number of arguments (strings, numbers, etc.)
-- **Returns:** nothing
-- **Behaviour & Notes:**
-  - Identical to `print()` - both functions do the same thing
-  - Provided for convenience and code clarity
-  - Use `log()` when you want to emphasize logging/debugging output
-  - Use `print()` for general output
+**Symptoms:** `setjoypad()` or `clearjoypad()` not working
 
-**Example: Using log()**
-```lua
-log("Script initialized")
-log("Current frame:", getframecount())
-log("Game loaded:", getromname())
-```
+**Solutions:**
+- **Must use `beforeframe()` callback** - calling these in `script()` / `gui()` will cause input to be applied one frame late
+- Verify you're using the correct player number (0-3)
+- Check button bitmask values are correct
+- Use `gethardwarejoypad()` to verify hardware input is being read
 
-**Example: Conditional Logging**
-```lua
-local DEBUG = true
+## Memory reading issues
 
-function debugLog(...)
-    if DEBUG then
-        log(...)
-    end
-end
+**Symptoms:** `readbyte()` returns wrong values or errors
 
--- Usage
-debugLog("This only prints if DEBUG is true")
-```
+**Solutions:**
+- Verify address is in valid range (0x0000-0xFFFF)
+- Check that a game is loaded
+- Memory addresses vary by game - verify addresses for your specific ROM version
+- Some games store values in non-obvious formats - check encoding
+- Use `getmemorytype()` to verify memory region type
+- Use `ismemorywritable()` to check if address is writable
 
----
+## File I/O issues
 
-### `setconsolespacing(pixels)`
+**Symptoms:** `readfile()` or `writefile()` fails
 
-**Signature:** `setconsolespacing(pixels)`
+**Solutions:**
+- Check file path is correct (relative or absolute)
+- Verify directory exists for write operations
+- Check file permissions (some directories may be read-only)
+- Use `fileexists()` to verify file exists before reading
+- Check that path uses correct separators (backslashes on Xbox 360)
+- Verify file is not too large for available memory
 
-Sets the line spacing (gap) between lines in the Lua console.
+## Audio functions not working
 
-- **Parameters:**
-  - `pixels` (integer) - Line spacing in pixels (0-8)
-- **Returns:** nothing
-- **Behaviour & Notes:**
-  - Adjusts the vertical spacing between console lines
-  - Default spacing is 2 pixels
-  - Value is clamped to 0-8 pixels
-  - Affects all console output (from `print()` and `log()`)
-  - Useful for adjusting console readability or fitting more/less text on screen
+**Symptoms:** Audio functions return nil or zero
 
-**Example: Adjust console spacing**
-```lua
--- Set tight spacing (0 pixels)
-setconsolespacing(0)
+**Solutions:**
+- Check that audio is enabled using `getaudioenabled()`
+- Verify channel number is in valid range (0-4)
+- Check that a game is loaded and audio is playing
+- Some audio functions require audio to be actively playing
 
--- Set default spacing (2 pixels)
-setconsolespacing(2)
+## Color/palette issues
 
--- Set loose spacing (8 pixels)
-setconsolespacing(8)
-```
+**Symptoms:** Colors don't appear as expected
 
-**Example: Dynamic spacing based on content**
-```lua
-function script()
-    -- Use tighter spacing when showing lots of debug info
-    if DEBUG_MODE then
-        setconsolespacing(1)
-    else
-        setconsolespacing(2)
-    end
-end
-```
+**Solutions:**
+- Verify color index is in valid range (0x00-0x3F)
+- Some palette indices are near-black or transparent - avoid these for text
+- Check [Palette Reference](Palette-Reference) for color values
+- Colors may vary slightly depending on NTSC tint/hue settings
 
----
+## Multiple scripts not working
 
-## Console Access
+**Symptoms:** Only one script runs, or scripts conflict
 
-The Lua console can be toggled on/off using the console toggle key (check your emulator settings). The console displays:
-- All output from `print()` and `log()` calls
-- Script error messages
-- Other Lua-related information
+**Solutions:**
+- Verify all scripts define `script()` or `gui()` function
+- Check that scripts don't have conflicting global variables
+- Scripts are loaded in alphabetical order by filename
+- Each script maintains its own global state
 
-The console supports scrolling to view older messages.
-- Line spacing can be adjusted with `setconsolespacing()`
+## Callback not being called
 
----
+**Symptoms:** Optional callback (`joypad()`, `onaudiochannelchange()`, `beforeframe()`) not executing
+
+**Solutions:**
+- Verify function name matches exactly (case-sensitive)
+- Check that function is defined at global scope (not inside another function)
+- For `joypad()`: Function is called every frame when input is read
+- For `onaudiochannelchange()`: Only called when channel state actually changes
+- For `beforeframe()`: Called before input polling each frame
+
+## Still having issues?
+
+- Check the [Examples](Examples) page for working code samples
+- Review [Technical Details](Technical-Details) for implementation specifics
+- Verify your script matches the examples in the documentation
+- Test with a minimal script first, then add features incrementally
 
 ## See Also
 
-- **[Technical Details](Technical-Details)** - Script timing, console behavior, and implementation details
-- **[Troubleshooting](Troubleshooting)** - Debugging tips and common issues
-- **[Monitoring Functions](Monitoring-Functions)** - Functions to get frame count, FPS, and timing information
+- **[Setup](Setup)** - How to set up Lua scripting
+- **[Technical Details](Technical-Details)** - Implementation specifics
+- **[Examples](Examples)** - Working code samples
 - **[Home](Home)** - Return to the main wiki page
+
+## Controller screenshot hitches or missing files
+
+Use version 0.8.10 or later for the background screenshot writer. Click the
+right stick and allow the current capture to finish before trying again.
+Check that `game:\snaps` is writable. Lua captures remain synchronous. See
+[Screenshots](Screenshots) for details.
